@@ -1,0 +1,15 @@
+{
+  "nodes": [],
+  "edges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "/home/durjoy/Documents/Projects/Conceptly/.claude/settings.json",
+    "/home/durjoy/Documents/Projects/Conceptly/.claude/settings.local.json"
+  ],
+  "extracted_sources": [
+    "/home/durjoy/Documents/Projects/Conceptly/.claude/settings.json",
+    "/home/durjoy/Documents/Projects/Conceptly/.claude/settings.local.json"
+  ]
+}

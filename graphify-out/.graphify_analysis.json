@@ -1,0 +1,179 @@
+{
+  "communities": {
+    "0": [
+      "claude",
+      "claude_architecture_backend_guidelines",
+      "claude_claude",
+      "claude_claude_graphify_skill",
+      "claude_cloudflare_security_audit_skill",
+      "claude_feature_dev",
+      "claude_graphify",
+      "claude_gratify",
+      "claude_ui_ux_pro",
+      "claude_unslop"
+    ],
+    "1": [
+      "claude_accessibility",
+      "claude_answer_content_structure",
+      "claude_educational_animations",
+      "claude_interactive_diagrams",
+      "claude_mvp_scope_restrictions",
+      "claude_performance_security",
+      "claude_question_bank",
+      "claude_step_by_step_visual_explanations",
+      "claude_visual_analogies"
+    ],
+    "2": [
+      "claude_beginner_friendly_explanations",
+      "claude_code_quality_standards",
+      "claude_conceptly",
+      "claude_mongodb",
+      "claude_next_js",
+      "claude_server_components_by_default",
+      "claude_tailwind_css",
+      "claude_typescript"
+    ],
+    "3": [
+      "claude_bilingual_content",
+      "claude_context7",
+      "claude_definition_of_done",
+      "claude_development_principles",
+      "claude_mandatory_workflow_before_coding",
+      "claude_playwright",
+      "claude_superpowers",
+      "claude_testing_verification"
+    ],
+    "4": [
+      "claude_api_design_optimization_devops_testing_deployment_monitoring",
+      "claude_data_structures_algorithms_problem_solving",
+      "claude_database_design",
+      "claude_mvp_scope",
+      "claude_object_oriented_programming",
+      "claude_system_design",
+      "claude_web_application_security"
+    ],
+    "5": [
+      "claude_c_code_viewer",
+      "claude_color_palette",
+      "claude_design_system",
+      "claude_hind_siliguri",
+      "claude_jetbrains_mono",
+      "claude_share_tech"
+    ],
+    "6": [
+      "claude_dsa_problem_solving_experience",
+      "claude_hidden_c_reference_solution",
+      "claude_problem_breakdown",
+      "claude_problem_statement",
+      "claude_solution_approach_thinking_process",
+      "claude_timestamp_based_countdown"
+    ]
+  },
+  "cohesion": {
+    "0": 0.2222222222222222,
+    "1": 0.3333333333333333,
+    "2": 0.2857142857142857,
+    "3": 0.32142857142857145,
+    "4": 0.2857142857142857,
+    "5": 0.3333333333333333,
+    "6": 0.4
+  },
+  "gods": [
+    {
+      "id": "claude_conceptly",
+      "label": "Conceptly",
+      "degree": 13
+    },
+    {
+      "id": "claude_mvp_scope",
+      "label": "MVP Scope (300 Questions, 6 Categories)",
+      "degree": 9
+    },
+    {
+      "id": "claude_bilingual_content",
+      "label": "Bilingual Content (English & Bengali)",
+      "degree": 8
+    },
+    {
+      "id": "claude_design_system",
+      "label": "Design System & UI/UX Principles",
+      "degree": 7
+    },
+    {
+      "id": "claude_testing_verification",
+      "label": "Testing & Verification",
+      "degree": 7
+    },
+    {
+      "id": "claude_mvp_scope_restrictions",
+      "label": "MVP Scope Restrictions",
+      "degree": 7
+    },
+    {
+      "id": "claude_interactive_diagrams",
+      "label": "Interactive Diagrams",
+      "degree": 6
+    },
+    {
+      "id": "claude_mandatory_workflow_before_coding",
+      "label": "Mandatory Workflow Before Coding",
+      "degree": 5
+    },
+    {
+      "id": "claude_educational_animations",
+      "label": "Educational Animations",
+      "degree": 5
+    },
+    {
+      "id": "claude_dsa_problem_solving_experience",
+      "label": "DSA & Problem-Solving Experience",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "graphify Knowledge Graph Rules",
+      "target": "graphify Skill (/graphify trigger)",
+      "source_files": [
+        "CLAUDE.md",
+        ".claude/CLAUDE.md"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `Gratify` and `graphify Knowledge Graph Rules`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low.",
+      "low_confidence": true
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Conceptly` connect `Community 2` to `Community 0`, `Community 1`, `Community 3`, `Community 4`, `Community 5`?",
+      "why": "High betweenness centrality (0.451) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 2 inferred relationships involving `MVP Scope (300 Questions, 6 Categories)` (e.g. with `MVP Scope Restrictions` and `Question Bank`) actually correct?",
+      "why": "`MVP Scope (300 Questions, 6 Categories)` has 2 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Tailwind CSS`, `MongoDB`, `Context7` to the rest of the system?",
+      "why": "18 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `CLAUDE.md — Conceptly` connect `Community 0` to `Community 2`, `Community 3`?",
+      "why": "High betweenness centrality (0.387) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `MVP Scope (300 Questions, 6 Categories)` connect `Community 4` to `Community 1`, `Community 2`?",
+      "why": "High betweenness centrality (0.238) - this node is a cross-community bridge."
+    }
+  ]
+}
