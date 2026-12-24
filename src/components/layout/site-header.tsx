@@ -16,7 +16,7 @@ export function SiteHeader({ lang, t }: { lang: Lang; t: Dictionary["nav"] }) {
         <nav aria-label={t.main} className="flex items-center sm:gap-1">
           <Link
             href={routes.bank(lang)}
-            className="flex h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-soft"
+            className="flex h-11 items-center whitespace-nowrap rounded-lg px-2 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-soft sm:px-3"
           >
             {t.bank}
           </Link>

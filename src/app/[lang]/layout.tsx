@@ -67,7 +67,7 @@ export default async function RootLayout({
         <main id="content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <SiteFooter t={t.footer} />
+        <SiteFooter lang={lang} t={t.footer} bankLabel={t.bank.title} />
       </body>
     </html>
   );

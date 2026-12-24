@@ -324,15 +324,15 @@
     "semantic_hash": ""
   },
   "src/app/[lang]/categories/[category]/page.tsx": {
-    "mtime": 1798142928.1210206,
-    "seen": 1798145052.0729754,
-    "ast_hash": "a435aacedbbe0dda267cd6a85bdda7d1",
+    "mtime": 1798147981.269451,
+    "seen": 1798148497.5382895,
+    "ast_hash": "b15b82d8596104bb04442cb1891ca6c3",
     "semantic_hash": ""
   },
   "src/app/[lang]/categories/page.tsx": {
-    "mtime": 1798142928.1208222,
-    "seen": 1798145052.0729768,
-    "ast_hash": "6bde92ac8f522769781abbb72ca03b13",
+    "mtime": 1798147209.8417695,
+    "seen": 1798148497.538291,
+    "ast_hash": "3fd352763c95f39da3d54b9eb8c75dca",
     "semantic_hash": ""
   },
   "src/app/[lang]/error.tsx": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/app/[lang]/layout.tsx": {
-    "mtime": 1798062703.7416463,
-    "seen": 1798064130.3533099,
-    "ast_hash": "0ebb0849be05ac094b3df8301dcd0486",
+    "mtime": 1798147209.7742827,
+    "seen": 1798148497.5382934,
+    "ast_hash": "4ebf4d2e7e2da224699758c30cb5b6fb",
     "semantic_hash": ""
   },
   "src/app/[lang]/not-found.tsx": {
@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "src/app/[lang]/page.tsx": {
-    "mtime": 1798142928.086396,
-    "seen": 1798145052.0729825,
-    "ast_hash": "cfaaa0981c53739deacfa753a5d3f462",
+    "mtime": 1798147408.435508,
+    "seen": 1798148497.5382953,
+    "ast_hash": "7a0f61d279e45da9be2e7f81027613a2",
     "semantic_hash": ""
   },
   "src/app/[lang]/questions/[slug]/page.tsx": {
@@ -390,21 +390,21 @@
     "semantic_hash": ""
   },
   "src/app/globals.css": {
-    "mtime": 1798142880.6753263,
-    "seen": 1798145052.0729911,
-    "ast_hash": "181f866af9be0d8ad9786b175a7ed415",
+    "mtime": 1798148240.435628,
+    "seen": 1798148497.538302,
+    "ast_hash": "2646726b83243bc28b862ea5358b1908",
     "semantic_hash": ""
   },
   "src/components/layout/language-switch.tsx": {
-    "mtime": 1798062703.736421,
-    "seen": 1798064130.3533223,
-    "ast_hash": "0714d0af3c19c556b534a9ea51c43820",
+    "mtime": 1798147408.4351878,
+    "seen": 1798148497.53831,
+    "ast_hash": "055680ef39442346f0d21c723b628eee",
     "semantic_hash": ""
   },
   "src/components/layout/logo.tsx": {
-    "mtime": 1798064802.4742157,
-    "seen": 1798064856.8798358,
-    "ast_hash": "abd92c3ff0c185266110e6568467e828",
+    "mtime": 1798147209.782524,
+    "seen": 1798148497.5383112,
+    "ast_hash": "764998ccf3d66703f10658b4705b4aa4",
     "semantic_hash": ""
   },
   "src/components/layout/not-found-message.tsx": {
@@ -414,15 +414,15 @@
     "semantic_hash": ""
   },
   "src/components/layout/site-footer.tsx": {
-    "mtime": 1798064802.491216,
-    "seen": 1798064856.8798432,
-    "ast_hash": "e81a8162acbb811a76744e7c2396cf37",
+    "mtime": 1798147209.7845242,
+    "seen": 1798148497.5383134,
+    "ast_hash": "3248244d523daa185570d660e6b5d53b",
     "semantic_hash": ""
   },
   "src/components/layout/site-header.tsx": {
-    "mtime": 1798062703.7376232,
-    "seen": 1798064130.3533292,
-    "ast_hash": "a48345ac4cffff874a0be168fd13fc96",
+    "mtime": 1798147408.4032645,
+    "seen": 1798148497.5383143,
+    "ast_hash": "2121dd019ee4637fc50a25048723a2e8",
     "semantic_hash": ""
   },
   "src/components/layout/theme-script.tsx": {
@@ -459,12 +459,6 @@
     "mtime": 1798063097.9321496,
     "seen": 1798064130.3533373,
     "ast_hash": "62aa9dec456048eccfe74036fbfb0ee0",
-    "semantic_hash": ""
-  },
-  "src/components/question/question-list.tsx": {
-    "mtime": 1798142928.093127,
-    "seen": 1798145052.073009,
-    "ast_hash": "ce1ad1e70d2c5b9a511737f147e7262b",
     "semantic_hash": ""
   },
   "src/components/question/question-meta.tsx": {
@@ -678,15 +672,15 @@
     "semantic_hash": ""
   },
   "src/i18n/bn.ts": {
-    "mtime": 1798142928.0861142,
-    "seen": 1798145052.0731826,
-    "ast_hash": "f0b0408d0e2a5d031d65691e682733a8",
+    "mtime": 1798147981.2700064,
+    "seen": 1798148497.5384536,
+    "ast_hash": "3e72ee477f09acbdaea29223c6c091a7",
     "semantic_hash": ""
   },
   "src/i18n/en.ts": {
-    "mtime": 1798142928.0857224,
-    "seen": 1798145052.073184,
-    "ast_hash": "80fa736eebb4d5b1541f3f888bb45be6",
+    "mtime": 1798147981.269683,
+    "seen": 1798148497.5384545,
+    "ast_hash": "ed15eb8885ef03ce8ccfa907c7f644ca",
     "semantic_hash": ""
   },
   "src/i18n/index.ts": {
@@ -828,9 +822,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/learning.spec.ts": {
-    "mtime": 1798143334.9242687,
-    "seen": 1798145052.0732756,
-    "ast_hash": "7492b355cba7ab783baf4e3e7b4481c3",
+    "mtime": 1798148455.3276067,
+    "seen": 1798148497.5385282,
+    "ast_hash": "974ee3bc5d530c738a3d0484981e2188",
     "semantic_hash": ""
   },
   "tests/stubs/server-only.ts": {
@@ -840,15 +834,15 @@
     "semantic_hash": ""
   },
   "tests/unit/algorithms.test.ts": {
-    "mtime": 1798062619.3365366,
-    "seen": 1798064130.3534431,
-    "ast_hash": "2ed598fffe5f5716983d80d6b4723666",
+    "mtime": 1798147617.0441344,
+    "seen": 1798148497.5385303,
+    "ast_hash": "64205329ce59fb6be614b2678878a473",
     "semantic_hash": ""
   },
   "tests/unit/backend.test.ts": {
-    "mtime": 1798143295.7843702,
-    "seen": 1798145052.0732803,
-    "ast_hash": "da325a48e9ea2d398b8be73165a693b7",
+    "mtime": 1798147981.2702842,
+    "seen": 1798148497.5385313,
+    "ast_hash": "3c5d0af7ade95ca29ee3c1c3bbcf41ab",
     "semantic_hash": ""
   },
   "tests/unit/content.test.ts": {
@@ -1893,6 +1887,84 @@
     "mtime": 1797969435.5211422,
     "seen": 1798145052.0733569,
     "ast_hash": "3d788c3798fcfd81c95ad4f697015278",
+    "semantic_hash": ""
+  },
+  "src/components/category/category-art.tsx": {
+    "mtime": 1798147281.6935441,
+    "seen": 1798148497.5383034,
+    "ast_hash": "f6e1aca9e939715f6e52352dd02da7f0",
+    "semantic_hash": ""
+  },
+  "src/components/category/category-deck.tsx": {
+    "mtime": 1798147981.2688494,
+    "seen": 1798148497.5383048,
+    "ast_hash": "7cb53c6ff696e1f15d3b0f72a0c545f2",
+    "semantic_hash": ""
+  },
+  "src/components/category/category-shelf.tsx": {
+    "mtime": 1798147573.5269995,
+    "seen": 1798148497.538306,
+    "ast_hash": "1e75f9f1254d9d30b7b294c0413814e9",
+    "semantic_hash": ""
+  },
+  "src/components/home/clarity-hero.tsx": {
+    "mtime": 1798147209.7732728,
+    "seen": 1798148497.5383072,
+    "ast_hash": "63a75a31870b183d4b5c047a17ce9e05",
+    "semantic_hash": ""
+  },
+  "src/components/home/idea-lab.tsx": {
+    "mtime": 1798147617.0436466,
+    "seen": 1798148497.5383081,
+    "ast_hash": "fd3a509e890cadefce9e2558aa25cabc",
+    "semantic_hash": ""
+  },
+  "src/components/home/ten-minutes.tsx": {
+    "mtime": 1798147281.6946242,
+    "seen": 1798148497.538309,
+    "ast_hash": "06b86edfa57fb3114d1341be6bd63884",
+    "semantic_hash": ""
+  },
+  "src/components/question/difficulty-mark.tsx": {
+    "mtime": 1798147209.792524,
+    "seen": 1798148497.538322,
+    "ast_hash": "f1e7f8d6ec80434e9f2a3f33bc8027df",
+    "semantic_hash": ""
+  },
+  "src/components/question/question-browser.tsx": {
+    "mtime": 1798147981.269036,
+    "seen": 1798148497.538323,
+    "ast_hash": "55a7e23f1d3a93fe62ae7baa52bb3b4c",
+    "semantic_hash": ""
+  },
+  "src/components/question/question-collections.tsx": {
+    "mtime": 1798147981.2692604,
+    "seen": 1798148497.5383239,
+    "ast_hash": "fc6777cb92ceb51c631464826fc40a40",
+    "semantic_hash": ""
+  },
+  "src/components/ui/carousel.tsx": {
+    "mtime": 1798147981.2686603,
+    "seen": 1798148497.5383337,
+    "ast_hash": "38c98257df9473b362f1774a9c23c56b",
+    "semantic_hash": ""
+  },
+  "src/config/category-look.ts": {
+    "mtime": 1798147408.4024816,
+    "seen": 1798148497.538378,
+    "ast_hash": "fc78b9ceddfb7759885205c0b92e2f26",
+    "semantic_hash": ""
+  },
+  "src/lib/algorithms/search-tree.ts": {
+    "mtime": 1798146982.4780607,
+    "seen": 1798148497.538463,
+    "ast_hash": "532b6c72f5cec3e5b50b634b787d29f8",
+    "semantic_hash": ""
+  },
+  "src/lib/question-count.ts": {
+    "mtime": 1798147408.401426,
+    "seen": 1798148497.5384686,
+    "ast_hash": "039cce505187cd3ecbac82e432e913d9",
     "semantic_hash": ""
   },
   "package-lock.json": {

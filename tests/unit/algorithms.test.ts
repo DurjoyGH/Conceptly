@@ -3,6 +3,7 @@ import { toBase62, traceBase62 } from "@/lib/algorithms/base62";
 import { traceBinarySearch } from "@/lib/algorithms/binary-search";
 import { traceBrackets } from "@/lib/algorithms/brackets";
 import { planRetries } from "@/lib/algorithms/retry";
+import { buildSearchTree, searchPath } from "@/lib/algorithms/search-tree";
 import { joinRows, type JoinType } from "@/lib/algorithms/sql-join";
 import { refill, takeToken } from "@/lib/algorithms/token-bucket";
 
@@ -120,5 +121,29 @@ describe("planRetries", () => {
     const plan = planRetries({ succeedsOn: null, maxAttempts: 5, baseSeconds: 1 });
     expect(plan.attempts).toHaveLength(5);
     expect(plan.deadLettered).toBe(true);
+  });
+});
+
+describe("buildSearchTree", () => {
+  const values = [4, 9, 12, 17, 21, 26, 31, 35, 42, 48, 53, 60, 67, 74, 88];
+  const tree = buildSearchTree(values);
+
+  it("keeps every link in search order and stays balanced", () => {
+    expect(tree.map(({ value }) => value)).toEqual(values);
+    expect(Math.max(...tree.map(({ depth }) => depth))).toBe(3);
+    expect(tree.filter(({ parent }) => parent === null)).toHaveLength(1);
+  });
+  it.each(values)("reaches %i within four checks", (target) => {
+    const path = searchPath(tree, target);
+    expect(path[0]).toBe(35);
+    expect(path.at(-1)).toBe(target);
+    expect(path.length).toBeLessThanOrEqual(4);
+  });
+  it("follows the path the hero describes", () => {
+    expect(searchPath(tree, 53)).toEqual([35, 60, 48, 53]);
+  });
+  it("stops at a leaf when the value is missing", () => {
+    expect(searchPath(tree, 50)).toEqual([35, 60, 48, 53]);
+    expect(searchPath([], 1)).toEqual([]);
   });
 });

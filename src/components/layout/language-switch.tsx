@@ -25,9 +25,9 @@ export function LanguageSwitch({ lang, text, label }: { lang: Lang; text: string
       hrefLang={target}
       scroll={false}
       onClick={() => rememberLang(target)}
-      className="flex h-11 items-center gap-2 rounded-lg px-3 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-soft"
+      className="flex h-11 items-center gap-2 rounded-lg px-2 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-soft sm:px-3"
     >
-      <Languages aria-hidden size={18} strokeWidth={1.75} className="text-muted" />
+      <Languages aria-hidden size={18} strokeWidth={1.75} className="hidden text-muted sm:block" />
       <span lang={target}>{text}</span>
       <span className="sr-only">, {label}</span>
     </Link>

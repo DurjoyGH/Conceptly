@@ -101,7 +101,8 @@ describe("API routes", () => {
     const { data } = await response.json();
     expect(data.code).toContain("findPair");
     expect(data.lines.length).toBeGreaterThan(10);
-  });
+    // The first call loads every code grammar, which is slow while other test files run.
+  }, 20_000);
   it("answers 404 for unknown slugs and 400 for malformed ones", async () => {
     expect((await questionRoute(new Request(url), withSlug("unknown"))).status).toBe(404);
     expect((await questionRoute(new Request(url), withSlug("../../etc/passwd"))).status).toBe(400);

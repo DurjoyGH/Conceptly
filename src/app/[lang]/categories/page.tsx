@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { routes } from "@/config/routes";
+import { CategoryShelf } from "@/components/category/category-shelf";
+import { QuestionCollections } from "@/components/question/question-collections";
 import { isLang } from "@/domain/localized";
 import { getDictionary } from "@/i18n";
-import { fill, formatNumber } from "@/lib/format";
-import { listCategories } from "@/server/queries";
+import { listCategories, listQuestions } from "@/server/queries";
 
 export const ensureStatic = "navigation";
 
@@ -18,60 +17,54 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: bank.title, description: bank.lead };
 }
 
+/** Enough to choose from without turning the row into a second question list. */
+const COLLECTION_SIZE = 8;
+
 export default async function QuestionBankPage({ params }: Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = getDictionary(lang);
-  const categories = await listCategories(lang);
+  const [categories, questions] = await Promise.all([listCategories(lang), listQuestions()]);
+
+  const shelf = categories.map(({ slug, name, description, total, answered, sections }) => ({
+    slug,
+    name,
+    description,
+    total,
+    answered,
+    sections: sections.flatMap((section) => {
+      const numbers = questions
+        .filter((question) => question.category === slug && question.section === section.id)
+        .map((question) => question.number);
+      return numbers.length > 0 ? [{ ...section, from: Math.min(...numbers), to: Math.max(...numbers) }] : [];
+    }),
+  }));
+
+  const answered = questions.filter((question) => question.answer);
+  const collections = [
+    { id: "warmUp" as const, questions: answered.filter((q) => q.answer?.kind === "problem" && q.difficulty === "easy") },
+    { id: "concepts" as const, questions: answered.filter((q) => q.answer?.kind === "concept") },
+    { id: "hard" as const, questions: answered.filter((q) => q.answer?.kind === "problem" && q.difficulty === "challenging") },
+  ]
+    .filter((collection) => collection.questions.length > 0)
+    .map((collection) => ({ ...collection, questions: collection.questions.slice(0, COLLECTION_SIZE) }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
-      <header className="max-w-2xl">
-        <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">{t.bank.title}</h1>
-        <p className="reading mt-3 text-muted">{t.bank.lead}</p>
-      </header>
-      <div className="mt-12 divide-y divide-line border-y border-line">
-        {categories.map((category) => (
-          <section
-            key={category.slug}
-            aria-labelledby={category.slug}
-            className="grid gap-x-14 gap-y-5 py-8 lg:grid-cols-2"
-          >
-            <div>
-              <h2 id={category.slug} className="text-xl font-semibold leading-snug">
-                <Link
-                  href={routes.category(lang, category.slug)}
-                  className="underline-offset-4 hover:text-brand-text hover:underline"
-                >
-                  {category.name}
-                </Link>
-              </h2>
-              <p className="mt-2 text-[0.9375rem] text-muted">{category.description}</p>
-              <p className="mt-2 font-label text-[0.9375rem] text-accent">
-                {fill(t.bank.count, {
-                  total: formatNumber(category.total, lang),
-                  answered: formatNumber(category.answered, lang),
-                })}
-              </p>
-            </div>
-            <div>
-              <h3 className="text-sm text-muted">{t.bank.sections}</h3>
-              <ul className="mt-1">
-                {category.sections.map((section) => (
-                  <li key={section.id}>
-                    <Link
-                      href={`${routes.category(lang, category.slug)}#section-${section.id.toLowerCase()}`}
-                      className="inline-block py-1.5 font-medium underline-offset-4 hover:text-brand-text hover:underline"
-                    >
-                      {section.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        ))}
+    <>
+      <div className="gutter pb-16 pt-12 lg:pb-24 lg:pt-16">
+        <header className="mb-10 grid items-end gap-x-16 gap-y-4 lg:mb-12 lg:grid-cols-[minmax(0,1fr)_26rem]">
+          <h1 className="text-[clamp(3rem,9vw,6rem)] font-semibold leading-none tracking-[-0.03em] lang-bn:leading-tight lang-bn:tracking-normal">
+            {t.bank.title}
+          </h1>
+          <p className="text-lg leading-relaxed text-muted lg:pb-2">{t.bank.lead}</p>
+        </header>
+        <CategoryShelf categories={shelf} lang={lang} t={t.bank} />
       </div>
-    </div>
+      {collections.length > 0 && (
+        <section aria-labelledby="start-title" className="bg-soft py-16 lg:py-24">
+          <QuestionCollections collections={collections} lang={lang} t={t} />
+        </section>
+      )}
+    </>
   );
 }

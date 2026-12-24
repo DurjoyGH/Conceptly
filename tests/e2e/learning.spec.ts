@@ -14,10 +14,75 @@ test("reaches a question from the landing page", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/en$/);
   await page.getByRole("link", { name: "Open the question bank" }).click();
+  // Next.js keeps the previous page hidden, and it can hold a link with the same name.
+  // Waiting for each new page makes sure the visible link is the one clicked.
+  await expect(page.getByRole("heading", { level: 1, name: "Question bank" })).toBeVisible();
   await page.getByRole("link", { name: "Data Structures, Algorithms & Problem Solving" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /^Data Structures/ })).toBeVisible();
   await page.getByRole("link", { name: /^Given two strings, determine whether one can be formed/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: /^Given two strings/ })).toBeVisible();
   await expect(page).toHaveURL(/\/en\/questions\/dsa-02$/);
+});
+
+test("turns the tangled tree into a search the reader can follow", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { level: 1, name: "From Confusion to Clarity." })).toBeVisible();
+  const slider = page.getByRole("slider", { name: "How clearly the tree is drawn" });
+  await expect(slider).toHaveValue("100", { timeout: 10_000 });
+  await expect(page.getByText("35 → 60 → 48 → 53")).toBeVisible();
+
+  await page.getByRole("button", { name: "Find 12" }).click();
+  await expect(page.getByText("35 → 17 → 9 → 12")).toBeVisible();
+  await slider.fill("0");
+  await expect(page.getByText("Where is 12?")).toBeVisible();
+});
+
+test("opens each idea with the arrow keys", async ({ page }) => {
+  await page.goto("/en");
+  const tabs = page.getByRole("tab");
+  await clickWhenReady(tabs.nth(1), () => expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true", { timeout: 500 }));
+  await expect(page.getByRole("tabpanel")).toContainText("This line never changes");
+  await tabs.nth(1).press("ArrowRight");
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("Break the SMS provider");
+  await tabs.nth(2).press("ArrowLeft");
+  await expect(page.getByRole("tab", { selected: true })).toHaveText(/Polymorphism/);
+});
+
+test("opens one category at a time and links into its sections", async ({ page }) => {
+  await page.goto("/en/categories");
+  const security = page.getByRole("button", { name: "Web Security" });
+  await clickWhenReady(security, () => expect(security).toHaveAttribute("aria-expanded", "true", { timeout: 500 }));
+  await expect(page.getByRole("button", { name: "Algorithms" })).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("link", { name: "Data Structures, Algorithms & Problem Solving" })).toBeHidden();
+  await page.getByRole("link", { name: /^Browser Security/ }).click();
+  await expect(page).toHaveURL(/\/en\/categories\/web-security#section-/);
+  await expect(page.getByRole("heading", { level: 2, name: "Browser Security" })).toBeInViewport();
+});
+
+test("switches the question collection and starts its row again", async ({ page }) => {
+  await page.goto("/en/categories");
+  const row = page.getByRole("group", { name: "Good places to start" });
+  const cards = row.getByRole("listitem");
+  await expect(cards).toHaveCount(8);
+  await cards.last().scrollIntoViewIfNeeded();
+  await expect(async () => {
+    await page.getByText("Challenging problems").click({ timeout: 1_000 });
+    await expect(cards.first()).toContainText("Challenging", { timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  await expect(cards.first()).toBeInViewport();
+});
+
+test("filters a category by difficulty", async ({ page }) => {
+  await page.goto("/en/categories/dsa");
+  await expect(page.getByText("Showing 50 of 50 questions")).toBeVisible();
+  await expect(async () => {
+    await page.getByRole("radio", { name: /^Challenging/ }).check({ force: true, timeout: 1_000 });
+    await expect(page.getByText("Showing 10 of 50 questions")).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  await expect(page.getByRole("link", { name: /^Given an array of integers and a target value/ })).toHaveCount(0);
+  await page.getByRole("radio", { name: /^All/ }).check({ force: true });
+  await expect(page.getByRole("link", { name: /^Given an array of integers and a target value/ })).toBeVisible();
 });
 
 test("switches language on the same page and remembers it", async ({ page }) => {
@@ -62,7 +127,8 @@ test("opens the C++ solution only after ten minutes", async ({ page }) => {
   expect(requests).toEqual([]);
 
   await page.clock.runFor("00:11");
-  await expect(solution).toContainText("#include <unordered_map>");
+  // The first request after a server start connects to the database and loads the highlighter.
+  await expect(solution).toContainText("#include <unordered_map>", { timeout: 20_000 });
   await expect(solution.getByRole("timer")).toHaveCount(0);
   await page.reload();
   await expect(solution).toContainText("#include <unordered_map>");
@@ -129,8 +195,9 @@ for (const lang of ["en", "bn"]) {
       for (const path of paths) {
         const response = await page.goto(`/${lang}${path}`);
         expect(response?.status(), path).toBe(200);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        expect(overflow, path).toBeLessThanOrEqual(0);
+        // A phone zooms out to fit a page that is too wide, so window.innerWidth would hide the problem.
+        const width = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(width, path).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
       }
       expect(errors).toEqual([]);
     });

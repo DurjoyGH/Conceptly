@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant lang-bn (&:where(:lang(bn)));
 
 :root {
   color-scheme: light;
@@ -9,16 +10,20 @@
   --soft: #f1f5f9;
   --ink: #263238;
   --ink-muted: #596579;
-  --line: rgb(38 50 56 / 0.12);
+  --line: #e2e8f0;
   --line-strong: #7f8a99;
   --brand: #4f46e5;
   --brand-hover: #4338ca;
   --brand-text: #4f46e5;
-  --brand-soft: #ecebfc;
+  --brand-soft: #eef2ff;
   --on-brand: #ffffff;
   --accent: #0f766e;
   --accent-soft: #dff0ed;
   --on-accent: #ffffff;
+  /* Slate and teal as large surfaces. The same in both themes, with light text on them. */
+  --deep: #263238;
+  --teal: #0f766e;
+  --on-deep: #ffffff;
   --danger: #b42318;
   --danger-soft: #fbe9e7;
   --warn: #8a5300;
@@ -75,6 +80,9 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
+  --color-deep: var(--deep);
+  --color-teal: var(--teal);
+  --color-on-deep: var(--on-deep);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);
@@ -236,6 +244,105 @@
 
 @utility animate-settle {
   animation: settle 260ms var(--ease-calm) both;
+}
+
+/* The page column. Also works as the inner padding of something that runs edge to edge. */
+@utility gutter {
+  padding-inline: max(1rem, calc((100% - 72rem) / 2 + 1rem));
+
+  @media (width >= 40rem) {
+    padding-inline: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem));
+  }
+}
+
+/* The same padding for a row that scrolls, so items also stop at the page column. */
+@utility gutter-snap {
+  --gutter: max(1rem, calc((100% - 72rem) / 2 + 1rem));
+
+  @media (width >= 40rem) {
+    --gutter: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem));
+  }
+
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A hairline and a soft shadow that follow the outline of a whole shape, such as a folder and its tab. */
+@utility cut-edge {
+  filter: drop-shadow(0 0 0.5px var(--line-strong)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.08))
+    drop-shadow(0 6px 10px rgb(0 0 0 / 0.07));
+}
+
+/* Squared paper, for surfaces that carry a drawing. */
+@utility graph-paper {
+  background-image: linear-gradient(var(--paper-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-rule) 1px, transparent 1px);
+  background-size: 1.75rem 1.75rem;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(2.5rem);
+  }
+}
+
+/*
+ * Rises into place as it scrolls into view. The browser drives it, so a page
+ * without scripts, an older browser or reduced motion shows the final state.
+ * Set --i to let the items of a group follow each other. Items inside a row
+ * that scrolls sideways would follow that row, so they name its timeline instead.
+ */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: var(--timeline, view());
+      animation-range: entry calc(var(--i, 0) * 10%) entry calc(40% + var(--i, 0) * 10%);
+    }
+  }
+}
+
+/*
+ * The hero runs on one number, --clear, from 0 (tangled) to 1 (clear). Letters
+ * and tree nodes read it here, so one change moves the whole drawing.
+ */
+@layer components {
+  .loose-letter {
+    display: inline-block;
+    transform: translate(
+        calc(var(--dx) * (1 - var(--clear)) * 1em),
+        calc(var(--dy) * (1 - var(--clear)) * 1em)
+      )
+      rotate(calc(var(--turn) * (1 - var(--clear)) * 1deg));
+  }
+
+  /* One unit is a hundredth of the drawing's width. */
+  .clarity-stage {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 100 / 72;
+  }
+
+  .clarity-node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max(2.125rem, 8.2cqw);
+    height: max(2.125rem, 8.2cqw);
+    transform: translate(-50%, -50%)
+      translate(
+        calc((var(--fx) + (var(--tx) - var(--fx)) * var(--clear)) * 1cqw),
+        calc((var(--fy) + (var(--ty) - var(--fy)) * var(--clear)) * 1cqw)
+      );
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
