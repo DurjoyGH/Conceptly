@@ -2,7 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { RichText } from "@/components/ui/rich-text";
-import type { BlockOf } from "@/domain/question";
+import type { BlockOf } from "@/domain/answer";
 import type { Dictionary } from "@/i18n";
 import { SCENES } from "./analogy-scenes";
 
@@ -16,6 +16,7 @@ function partStyle(active: boolean): CSSProperties {
 export function Analogy({ analogy, t }: { analogy: BlockOf<"analogy">; t: Dictionary["visual"] }) {
   const [active, setActive] = useState(0);
   const pair = analogy.pairs[active];
+  const scene = analogy.scene && SCENES[analogy.scene];
 
   return (
     <section aria-label={t.analogy} className="rounded-xl border border-line bg-surface p-5 sm:p-6">
@@ -24,14 +25,16 @@ export function Analogy({ analogy, t }: { analogy: BlockOf<"analogy">; t: Dictio
       <p className="reading mt-2">
         <RichText>{analogy.text}</RichText>
       </p>
-      <div className="mt-6 grid items-center gap-6 md:grid-cols-2">
-        <svg viewBox="0 0 240 150" aria-hidden="true" className="mx-auto w-full max-w-sm" style={partStyle(false)}>
-          {SCENES[analogy.scene]((index, children) => (
-            <g key={index} style={partStyle(index === active)} className="transition-colors duration-300">
-              {children}
-            </g>
-          ))}
-        </svg>
+      <div className={`mt-6 grid items-center gap-6 ${scene ? "md:grid-cols-2" : ""}`}>
+        {scene && (
+          <svg viewBox="0 0 240 150" aria-hidden="true" className="mx-auto w-full max-w-sm" style={partStyle(false)}>
+            {scene((index, children) => (
+              <g key={index} style={partStyle(index === active)} className="transition-colors duration-300">
+                {children}
+              </g>
+            ))}
+          </svg>
+        )}
         <div>
           <p className="mb-2 text-sm text-muted">{t.analogyHint}</p>
           <ul className="space-y-2">

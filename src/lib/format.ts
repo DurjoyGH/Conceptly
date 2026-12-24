@@ -6,6 +6,11 @@ export function formatNumber(value: number, lang: Lang): string {
   return new Intl.NumberFormat(LOCALES[lang], { useGrouping: false }).format(value);
 }
 
+/** A number with separators, for counts that can grow large. */
+export function formatCount(value: number, lang: Lang): string {
+  return new Intl.NumberFormat(LOCALES[lang], { maximumFractionDigits: 1 }).format(value);
+}
+
 const BENGALI_DIGITS = "০১২৩৪৫৬৭৮৯";
 
 /** Swaps digits inside a preformatted string, such as a clock. */

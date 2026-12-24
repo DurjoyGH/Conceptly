@@ -2,7 +2,7 @@
 
 ## Intent
 A bilingual (English / Bengali) interview-learning site for 0–4 year engineers in Bangladesh.
-Ten demo questions prove the full feature set before the remaining 290 are added.
+The first version proved the features with ten demo questions. They were replaced on 2026-12-25 by the original bank of 300 questions, with full answers for the 50 in data structures and algorithms.
 
 ## Non-goals
 Accounts, admin, payments, analytics, code editor or code execution (see CLAUDE.md section 13).
@@ -12,7 +12,10 @@ Accounts, admin, payments, analytics, code editor or code execution (see CLAUDE.
 | --- | --- | --- |
 | Language | Client toggle / cookie / URL prefix | URL prefix. Static pages, correct `lang` attribute, one language per page load. |
 | Content source | Hard-coded pages / DB only / repository | Repository interface with bundled and MongoDB implementations, chosen by `MONGODB_URI`. |
-| Diagrams | One component per diagram / data-driven only / mixed | Mixed. Flow diagrams are data stored with the question; simulations are React components referenced by id. |
+| Diagrams | One component per diagram / data-driven only / mixed | Mixed. Traces, flows and charts are data stored with the answer. Simulations are React components referenced by id. |
+| Questions and answers | One document / two collections | Two. The original wording cannot be changed by editing an answer, and a question can exist before its answer. |
+| Slugs | Titles / numbers | Numbers, such as `dsa-07`. The source has no titles, and inventing them would alter it. |
+| Rive | Use / skip | Skipped. It needs authored `.riv` files and a looser CSP for WebAssembly, and SVG covers the current analogies. |
 | Hidden solution | Hidden with CSS / fetched after the wait | Fetched. The code is not in the page or in the question API response. |
 
 ## Architecture

@@ -1,26 +1,39 @@
 import "server-only";
+import type { Answer } from "@/domain/answer";
 import type { Question } from "@/domain/question";
-import { toSummary, withoutSolution, type QuestionRepository } from "./question-repository";
+import { toAnswerSummary, withoutSolution, type QuestionRepository } from "./question-repository";
 
-/** Serves questions that ship with the app. Used while no database is configured. */
-export function createBundledQuestionRepository(
-  questions: readonly Question[],
-): QuestionRepository {
-  const ordered = [...questions].sort((a, b) => a.order - b.order);
-  const bySlug = new Map(ordered.map((question) => [question.slug, question]));
+export interface BundledContent {
+  questions: readonly Question[];
+  answers: readonly Answer[];
+}
+
+/** Serves the content that ships with the app. Used while no database is configured. */
+export function createBundledQuestionRepository(load: () => Promise<BundledContent>): QuestionRepository {
+  async function findAnswer(slug: string) {
+    return (await load()).answers.find((answer) => answer.slug === slug);
+  }
 
   return {
     async list(filter = {}) {
-      return ordered
+      const { questions, answers } = await load();
+      const bySlug = new Map(answers.map((answer) => [answer.slug, answer]));
+      return questions
         .filter((question) => !filter.category || question.category === filter.category)
-        .map(toSummary);
+        .toSorted((a, b) => a.order - b.order)
+        .map((question) => {
+          const answer = bySlug.get(question.slug);
+          return { ...question, answer: answer ? toAnswerSummary(answer) : null };
+        });
     },
     async findBySlug(slug) {
-      const question = bySlug.get(slug);
-      return question ? withoutSolution(question) : null;
+      const question = (await load()).questions.find((item) => item.slug === slug);
+      if (!question) return null;
+      const answer = await findAnswer(slug);
+      return { ...question, answer: answer ? withoutSolution(answer) : null };
     },
     async findSolution(slug) {
-      return bySlug.get(slug)?.solution ?? null;
+      return (await findAnswer(slug))?.solution ?? null;
     },
   };
 }

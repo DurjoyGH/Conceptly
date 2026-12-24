@@ -3,10 +3,9 @@ import type { ReactNode } from "react";
 import { Paper } from "@/components/ui/paper";
 import { RichText } from "@/components/ui/rich-text";
 import { Analogy } from "@/components/visuals/analogy";
-import { FlowDiagram } from "@/components/visuals/flow-diagram";
 import { Visual } from "@/components/visuals/registry";
 import type { Lang } from "@/domain/localized";
-import type { Block, BlockOf } from "@/domain/question";
+import type { Block, BlockOf } from "@/domain/answer";
 import type { Dictionary } from "@/i18n";
 import { formatNumber } from "@/lib/format";
 import { getHighlightedCode } from "@/server/queries";
@@ -131,6 +130,63 @@ function Tradeoffs({ block }: { block: BlockOf<"tradeoffs"> }) {
   );
 }
 
+function Example({ block, t }: { block: BlockOf<"example">; t: Dictionary["example"] }) {
+  const rows = [
+    { name: t.input, value: block.input },
+    { name: t.output, value: block.output },
+  ];
+  return (
+    <div className="rounded-xl border border-line bg-surface p-4 sm:p-5">
+      <p className="font-semibold">{block.title ?? t.title}</p>
+      <dl className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-[auto_minmax(0,1fr)]">
+        {rows.map(({ name, value }) => (
+          <div key={name} className="grid gap-x-4 sm:col-span-2 sm:grid-cols-subgrid">
+            <dt className="text-sm leading-7 text-muted">{name}</dt>
+            <dd className="font-mono text-[0.9375rem] leading-7 wrap-anywhere whitespace-pre-wrap">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="reading mt-3">
+        <RichText>{block.text}</RichText>
+      </p>
+    </div>
+  );
+}
+
+function Complexity({ block, t }: { block: BlockOf<"complexity">; t: Dictionary["complexity"] }) {
+  return (
+    <div className="divide-y divide-line border-y border-line">
+      {block.rows.map((row) => (
+        <div key={row.approach} className="py-4">
+          <p className="font-semibold">
+            {row.approach}
+            {row.chosen && block.rows.length > 1 && (
+              <span className="ms-2 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                <Check aria-hidden size={16} />
+                {t.chosen}
+              </span>
+            )}
+          </p>
+          <dl className="mt-1 flex flex-wrap gap-x-8 gap-y-1">
+            {[
+              { name: t.time, value: row.time },
+              { name: t.space, value: row.space },
+            ].map(({ name, value }) => (
+              <div key={name} className="flex items-baseline gap-2">
+                <dt className="text-sm text-muted">{name}</dt>
+                <dd className="font-mono text-[0.9375rem] font-semibold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="reading mt-1">
+            <RichText>{row.why}</RichText>
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Renders one piece of an answer. Adding a content type means adding one case here. */
 export async function AnswerBlock({ block, lang, t }: { block: Block; lang: Lang; t: Dictionary }) {
   switch (block.type) {
@@ -140,6 +196,12 @@ export async function AnswerBlock({ block, lang, t }: { block: Block; lang: Lang
           <RichText>{block.text}</RichText>
         </p>
       );
+    case "heading":
+      return <h3 className="pt-2 text-xl font-semibold leading-snug">{block.text}</h3>;
+    case "example":
+      return <Example block={block} t={t.example} />;
+    case "complexity":
+      return <Complexity block={block} t={t.complexity} />;
     case "list":
       return <List block={block} />;
     case "steps":
@@ -163,14 +225,8 @@ export async function AnswerBlock({ block, lang, t }: { block: Block; lang: Lang
       );
     case "visual":
       return (
-        <Figure caption={block.caption}>
-          <Visual id={block.id} lang={lang} t={t.player} />
-        </Figure>
-      );
-    case "flow":
-      return (
-        <Figure>
-          <FlowDiagram flow={block} lang={lang} t={t.player} />
+        <Figure caption={"caption" in block ? block.caption : undefined}>
+          <Visual visual={block} lang={lang} t={t.player} />
         </Figure>
       );
   }

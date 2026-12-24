@@ -1,36 +1,43 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { CATEGORIES } from "@/content/categories";
-import { QUESTIONS_PER_CATEGORY, type Category, type CategorySlug } from "@/domain/category";
+import type { CodeLanguage, LocalizedQuestion, QuestionSummary } from "@/domain/answer";
+import { type Category, type CategorySlug } from "@/domain/category";
 import { localize, type Lang, type Localize } from "@/domain/localized";
-import type { CodeLanguage, LocalizedQuestion, LocalizedSummary } from "@/domain/question";
 import { highlightCode, type HighlightedLine } from "@/server/highlight";
 import { getQuestionRepository } from "@/server/repositories";
 
-export type CategoryOverview = Localize<Category> & { available: number; planned: number };
+export type CategoryOverview = Localize<Category> & {
+  total: number;
+  answered: number;
+};
 
-export async function listQuestions(lang: Lang, category?: CategorySlug): Promise<LocalizedSummary[]> {
+/** Questions keep their original English wording, so this list is the same in every language. */
+export async function listQuestions(category?: CategorySlug): Promise<QuestionSummary[]> {
   "use cache";
   cacheLife("hours");
-  return localize(await getQuestionRepository().list({ category }), lang);
+  return getQuestionRepository().list({ category });
 }
 
 export async function listCategories(lang: Lang): Promise<CategoryOverview[]> {
   "use cache";
   cacheLife("hours");
   const questions = await getQuestionRepository().list();
-  return CATEGORIES.map((category) => ({
-    ...localize(category, lang),
-    available: questions.filter((question) => question.category === category.slug).length,
-    planned: QUESTIONS_PER_CATEGORY,
-  }));
+  return CATEGORIES.map((category) => {
+    const own = questions.filter((question) => question.category === category.slug);
+    return {
+      ...localize(category, lang),
+      total: own.length,
+      answered: own.filter((question) => question.answer).length,
+    };
+  });
 }
 
 export async function getQuestion(slug: string, lang: Lang): Promise<LocalizedQuestion | null> {
   "use cache";
   cacheLife("hours");
   const question = await getQuestionRepository().findBySlug(slug);
-  return question ? localize(question, lang) : null;
+  return question && { ...question, answer: question.answer && localize(question.answer, lang) };
 }
 
 export interface RevealedSolution {

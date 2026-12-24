@@ -1,51 +1,56 @@
 import "server-only";
-import type { Collection } from "mongodb";
-import { questionSchema, type Question, type QuestionSummary } from "@/domain/question";
-import { toSummary, withoutSolution, type QuestionRepository } from "./question-repository";
+import type { z } from "zod";
+import { answerSchema, type AnswerSummary } from "@/domain/answer";
+import { questionSchema } from "@/domain/question";
+import type { ContentCollections } from "@/server/db/collections";
+import { toAnswerSummary, withoutSolution, type QuestionRepository } from "./question-repository";
 
-const SUMMARY_FIELDS = {
-  _id: 0,
-  slug: 1,
-  order: 1,
-  category: 1,
-  kind: 1,
-  difficulty: 1,
-  readingMinutes: 1,
-  title: 1,
-  prompt: 1,
-} as const;
+const WITHOUT_ID = { projection: { _id: 0 } } as const;
 
-/** Reads questions from MongoDB and validates each document before it reaches the UI. */
+/** Documents are checked on the way out, so the UI never renders data of an unknown shape. */
+function parseStored<T>(schema: z.ZodType<T>, document: unknown, name: string): T {
+  const result = schema.safeParse(document);
+  if (!result.success) throw new Error(`Stored ${name} is invalid`, { cause: result.error });
+  return result.data;
+}
+
 export function createMongoQuestionRepository(
-  getCollection: () => Promise<Collection<Question>>,
+  getCollections: () => Promise<ContentCollections>,
 ): QuestionRepository {
-  async function findOne(slug: string): Promise<Question | null> {
-    const questions = await getCollection();
-    const document = await questions.findOne({ slug }, { projection: { _id: 0 } });
-    if (!document) return null;
-    const result = questionSchema.safeParse(document);
-    if (!result.success) {
-      throw new Error(`Stored question "${slug}" is invalid`, { cause: result.error });
-    }
-    return result.data;
+  async function findAnswer(slug: string) {
+    const { answers } = await getCollections();
+    const document = await answers.findOne({ slug }, WITHOUT_ID);
+    return document ? parseStored(answerSchema, document, `answer "${slug}"`) : null;
   }
 
   return {
     async list(filter = {}) {
-      const questions = await getCollection();
-      const summaries = await questions
-        .find(filter.category ? { category: filter.category } : {})
-        .project<QuestionSummary>(SUMMARY_FIELDS)
-        .sort({ order: 1 })
-        .toArray();
-      return summaries.map(toSummary);
+      const { questions, answers } = await getCollections();
+      const [stored, summaries] = await Promise.all([
+        questions
+          .find(filter.category ? { category: filter.category } : {}, WITHOUT_ID)
+          .sort({ order: 1 })
+          .toArray(),
+        answers
+          .find()
+          .project<AnswerSummary & { slug: string }>({ _id: 0, slug: 1, kind: 1, readingMinutes: 1 })
+          .toArray(),
+      ]);
+      const bySlug = new Map(summaries.map((summary) => [summary.slug, toAnswerSummary(summary)]));
+      return stored.map((question) => ({
+        ...parseStored(questionSchema, question, `question "${question.slug}"`),
+        answer: bySlug.get(question.slug) ?? null,
+      }));
     },
     async findBySlug(slug) {
-      const question = await findOne(slug);
-      return question ? withoutSolution(question) : null;
+      const { questions } = await getCollections();
+      const [document, answer] = await Promise.all([questions.findOne({ slug }, WITHOUT_ID), findAnswer(slug)]);
+      if (!document) return null;
+      const question = parseStored(questionSchema, document, `question "${slug}"`);
+      return { ...question, answer: answer && withoutSolution(answer) };
     },
     async findSolution(slug) {
-      return (await findOne(slug))?.solution ?? null;
+      return (await findAnswer(slug))?.solution ?? null;
     },
   };
 }

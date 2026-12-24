@@ -4,7 +4,6 @@ import { listQuestions } from "@/server/queries";
 
 export async function GET(request: Request) {
   return handle(async () => {
-    const { lang, category } = parseListQuery(request);
-    return ok(await listQuestions(lang, category));
+    return ok(await listQuestions(parseListQuery(request).category));
   });
 }

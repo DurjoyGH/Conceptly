@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { QUESTIONS } from "@/content/questions";
+import { ANSWERS } from "@/content/answers";
+import { QUESTIONS } from "@/content/bank";
 import { localize } from "@/domain/localized";
 import { negotiateLang } from "@/i18n/negotiate";
 import { readEnv } from "@/server/env";
@@ -14,24 +15,28 @@ const { GET: solutionRoute } = await import("@/app/api/v1/questions/[slug]/solut
 afterEach(() => vi.unstubAllEnvs());
 
 describe("bundled repository", () => {
-  const repository = createBundledQuestionRepository([...QUESTIONS].reverse());
+  const repository = createBundledQuestionRepository(async () => ({
+    questions: [...QUESTIONS].reverse(),
+    answers: ANSWERS,
+  }));
 
-  it("lists summaries in order", async () => {
+  it("lists all questions in order, with a summary of each answer", async () => {
     const list = await repository.list();
-    expect(list.map((question) => question.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(list[0]).not.toHaveProperty("sections");
+    expect(list.map((question) => question.order)).toEqual(QUESTIONS.map((question) => question.order));
+    expect(list[0].answer).toEqual({ kind: "problem", readingMinutes: ANSWERS[0].readingMinutes });
   });
   it("filters by category", async () => {
-    const list = await repository.list({ category: "dsa" });
-    expect(list.map((question) => question.slug)).toEqual(["binary-search", "valid-parentheses"]);
+    const list = await repository.list({ category: "oop" });
+    expect(list).toHaveLength(50);
+    expect(list.every((question) => question.category === "oop" && question.answer === null)).toBe(true);
   });
   it("never includes the solution with the question", async () => {
-    expect(await repository.findBySlug("binary-search")).not.toHaveProperty("solution");
-    expect((await repository.findSolution("binary-search"))?.language).toBe("cpp");
+    expect((await repository.findBySlug("dsa-01"))?.answer).not.toHaveProperty("solution");
+    expect((await repository.findSolution("dsa-01"))?.language).toBe("cpp");
   });
-  it("returns null for unknown questions and for concepts without code", async () => {
+  it("returns null for unknown questions and for questions without code", async () => {
     expect(await repository.findBySlug("nope")).toBeNull();
-    expect(await repository.findSolution("sql-joins")).toBeNull();
+    expect(await repository.findSolution("oop-01")).toBeNull();
   });
 });
 
@@ -63,11 +68,23 @@ describe("API routes", () => {
   const url = "http://localhost/api/v1/questions";
   const withSlug = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
-  it("lists questions in the requested language", async () => {
+  it("lists one category in the original wording", async () => {
     const response = await listRoute(new Request(`${url}?lang=bn&category=oop`));
     const { data } = await response.json();
-    expect(data).toHaveLength(1);
-    expect(data[0].title).toBe("Polymorphism, Inheritance ও Composition");
+    expect(data).toHaveLength(50);
+    expect(data[1].text).toMatch(/^What is the difference between a class and an object\?/);
+  });
+  it("sends the answer in one language", async () => {
+    const response = await questionRoute(new Request(`${url}/dsa-01?lang=bn`), withSlug("dsa-01"));
+    const { data } = await response.json();
+    expect(data.answer.shortAnswer).toMatch(/[\u0980-\u09FF]/);
+    expect(data.answer.shortAnswer).not.toHaveProperty("en");
+  });
+  it("says plainly when a question has no answer yet", async () => {
+    const response = await questionRoute(new Request(`${url}/oop-01`), withSlug("oop-01"));
+    expect(response.status).toBe(200);
+    expect((await response.json()).data.answer).toBeNull();
+    expect((await solutionRoute(new Request(url), withSlug("oop-01"))).status).toBe(404);
   });
   it.each(["?category=cooking", "?lang=fr", "?category[$ne]=x&lang[$gt]="])("handles bad input %s", async (query) => {
     const response = await listRoute(new Request(url + query));
@@ -75,14 +92,14 @@ describe("API routes", () => {
     expect(response.status).toBe(query.includes("[") ? 200 : 400);
   });
   it("does not send the solution with a question", async () => {
-    const response = await questionRoute(new Request(`${url}/binary-search`), withSlug("binary-search"));
+    const response = await questionRoute(new Request(`${url}/dsa-01`), withSlug("dsa-01"));
     expect(response.status).toBe(200);
     expect(await response.text()).not.toContain("#include");
   });
   it("sends the solution from its own endpoint", async () => {
-    const response = await solutionRoute(new Request(url), withSlug("binary-search"));
+    const response = await solutionRoute(new Request(url), withSlug("dsa-01"));
     const { data } = await response.json();
-    expect(data.code).toContain("int binarySearch");
+    expect(data.code).toContain("findPair");
     expect(data.lines.length).toBeGreaterThan(10);
   });
   it("answers 404 for unknown slugs and 400 for malformed ones", async () => {

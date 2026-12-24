@@ -72,7 +72,7 @@ function Player({ target, lang, t }: VisualProps & { target: number }) {
               ? "border-accent bg-accent text-on-accent"
               : "border-brand bg-brand text-on-brand"
             : isOut
-              ? "border-dashed border-line-strong text-muted opacity-60"
+              ? "border-dashed border-line-strong text-muted"
               : "border-line-strong bg-canvas text-ink";
           return (
             <li key={value} className="text-center">

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { AnalogyScene } from "@/domain/question";
+import type { AnalogyScene } from "@/domain/answer";
 
 /** Wraps one selectable part of a scene. Its shapes draw with currentColor and var(--part). */
 type PartOf = (index: number, children: ReactNode) => ReactNode;

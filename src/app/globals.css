@@ -24,6 +24,11 @@
   --warn: #8a5300;
   --warn-soft: #faf0db;
   --paper-rule: rgb(79 70 229 / 0.13);
+  /* Chart lines. Checked for contrast and color blindness as a set, in this order. */
+  --series-1: #0d9488;
+  --series-2: #6366f1;
+  --series-3: #c2700a;
+  --series-4: #d6336c;
 }
 
 [data-theme="dark"] {
@@ -48,6 +53,10 @@
   --warn: #efbf6a;
   --warn-soft: #3a2e17;
   --paper-rule: rgb(170 166 255 / 0.13);
+  --series-1: #1a9e90;
+  --series-2: #7b74f5;
+  --series-3: #b9781a;
+  --series-4: #e0567a;
 }
 
 @theme inline {
@@ -218,27 +227,11 @@
   }
 }
 
-/* A dot that travels along an active connection in a flow diagram. */
-@keyframes travel {
-  from {
-    left: var(--from-x);
-    top: var(--from-y);
-  }
-  to {
-    left: var(--to-x);
-    top: var(--to-y);
-  }
-}
-
 @keyframes settle {
   from {
     opacity: 0;
     transform: translateY(6px);
   }
-}
-
-@utility animate-travel {
-  animation: travel 900ms var(--ease-calm) both;
 }
 
 @utility animate-settle {

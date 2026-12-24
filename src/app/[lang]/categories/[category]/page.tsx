@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CategoryPage({ params }: Props) {
   const { lang, category } = await loadCategory(params);
   const t = getDictionary(lang);
-  const questions = await listQuestions(lang, category.slug);
+  const questions = await listQuestions(category.slug);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:py-14">
@@ -50,14 +50,26 @@ export default async function CategoryPage({ params }: Props) {
         <p className="reading mt-3 text-muted">{category.description}</p>
         <p className="mt-2 font-label text-accent">
           {fill(t.bank.count, {
-            available: formatNumber(category.available, lang),
-            planned: formatNumber(category.planned, lang),
+            total: formatNumber(category.total, lang),
+            answered: formatNumber(category.answered, lang),
           })}
         </p>
       </header>
-      <section aria-label={t.bank.questions} className="mt-8">
-        <QuestionList questions={questions} lang={lang} t={t} headingLevel={2} />
-      </section>
+      {category.sections.map((section) => {
+        const id = `section-${section.id.toLowerCase()}`;
+        return (
+          <section key={section.id} id={id} aria-labelledby={`${id}-title`} className="mt-12">
+            <h2 id={`${id}-title`} className="mb-4 text-xl font-semibold leading-snug">
+              {section.name}
+            </h2>
+            <QuestionList
+              questions={questions.filter((question) => question.section === section.id)}
+              lang={lang}
+              t={t}
+            />
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -1,14 +1,48 @@
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
+import { ANSWERS, toAnswer } from "@/content/answers";
+import { QUESTIONS } from "@/content/bank";
 import { CATEGORIES } from "@/content/categories";
-import { QUESTIONS } from "@/content/questions";
+import { answerSchema, type AnswerInput } from "@/domain/answer";
 import { CATEGORY_SLUGS } from "@/domain/category";
-import { ANALOGY_SCENES, questionSchema, VISUAL_IDS } from "@/domain/question";
 
-const blocks = QUESTIONS.flatMap((question) => question.sections.flatMap((section) => section.blocks));
+const ANSWER_FOLDER = path.resolve("src/content/answers/dsa");
+const CPP_FOLDER = path.resolve("tests/cpp");
+const slugs = readdirSync(ANSWER_FOLDER)
+  .filter((file) => /^\d\d\.ts$/.test(file))
+  .map((file) => `dsa-${file.slice(0, 2)}`);
+
+async function loadAnswer(slug: string) {
+  const file = (await import(`../../src/content/answers/dsa/${slug.slice(4)}.ts`)) as { answer: AnswerInput };
+  return toAnswer(slug, file.answer);
+}
+
+describe("question bank", () => {
+  it("holds 300 different questions in their printed order", () => {
+    expect(QUESTIONS.map((question) => question.order)).toEqual(Array.from({ length: 300 }, (_, index) => index + 1));
+    expect(new Set(QUESTIONS.map((question) => question.slug)).size).toBe(300);
+    expect(new Set(QUESTIONS.map((question) => question.text)).size).toBe(300);
+  });
+
+  it.each(CATEGORIES.map((category) => [category.slug, category] as const))(
+    "%s has questions 1 to 50, in sections that follow each other",
+    (slug, category) => {
+      const own = QUESTIONS.filter((question) => question.category === slug);
+      expect(own.map((question) => question.number)).toEqual(Array.from({ length: 50 }, (_, index) => index + 1));
+      const sections = own.map((question) => question.section);
+      expect(sections).toEqual(sections.toSorted());
+      expect([...new Set(sections)]).toEqual(category.sections.map((section) => section.id));
+    },
+  );
+
+  it("keeps the categories in order", () => {
+    expect(CATEGORIES.map((category) => category.slug)).toEqual([...CATEGORY_SLUGS]);
+  });
+});
 
 /** Collects every `{ en, bn }` pair in a content tree. */
 function localizedPairs(value: unknown): { en: string; bn: string }[] {
@@ -18,91 +52,93 @@ function localizedPairs(value: unknown): { en: string; bn: string }[] {
   return Object.values(value).flatMap(localizedPairs);
 }
 
-const inlineCode = (text: string) => (text.match(/`[^`]+`/g) ?? []).sort();
+const inlineCode = (text: string) => [...new Set(text.match(/`[^`]+`/g))].sort();
 
-describe("bundled questions", () => {
-  it("has ten questions with unique slugs in order", () => {
-    expect(QUESTIONS.map((question) => question.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    expect(new Set(QUESTIONS.map((question) => question.slug)).size).toBe(10);
+describe("written answers", () => {
+  it("are complete for data structures and algorithms, and absent elsewhere", () => {
+    const expected = QUESTIONS.filter((question) => question.category === "dsa").map((question) => question.slug);
+    expect(ANSWERS.map((answer) => answer.slug)).toEqual(expected);
   });
 
-  it("covers all six categories", () => {
-    expect(new Set(QUESTIONS.map((question) => question.category))).toEqual(new Set(CATEGORY_SLUGS));
-    expect(CATEGORIES.map((category) => category.slug)).toEqual([...CATEGORY_SLUGS]);
+  it("treat questions 1 to 35 as timed problems", () => {
+    expect(ANSWERS.filter((answer) => answer.kind === "problem").map((answer) => answer.slug)).toEqual(
+      QUESTIONS.filter((question) => question.category === "dsa" && question.section === "A").map(({ slug }) => slug),
+    );
   });
 
-  it("uses every simulation and every analogy scene", () => {
-    const visuals = blocks.flatMap((block) => (block.type === "visual" ? [block.id] : []));
-    const scenes = blocks.flatMap((block) => (block.type === "analogy" ? [block.scene] : []));
-    expect(new Set(visuals)).toEqual(new Set(VISUAL_IDS));
-    expect(new Set(scenes)).toEqual(new Set(ANALOGY_SCENES));
-  });
+  describe.each(slugs)("%s", (slug) => {
+    it("matches the answer schema", async () => {
+      expect((await loadAnswer(slug)).slug).toBe(slug);
+    });
 
-  it.each(QUESTIONS.map((question) => [question.slug, question] as const))(
-    "%s mentions the same code in both languages",
-    (_slug, question) => {
-      for (const { en, bn } of localizedPairs(question)) {
+    it("mentions the same code in both languages", async () => {
+      for (const { en, bn } of localizedPairs(await loadAnswer(slug))) {
         expect(inlineCode(bn), `${en}\n${bn}`).toEqual(inlineCode(en));
       }
-    },
-  );
+    });
 
-  it.each(QUESTIONS.map((question) => [question.slug, question] as const))(
-    "%s has Bengali text for every explanation",
-    (_slug, question) => {
-      const missing = localizedPairs(question)
+    it("explains everything in Bengali too", async () => {
+      const missing = localizedPairs(await loadAnswer(slug))
         // Short labels such as "O(n)" or "Load balancer" are standard terms in both languages.
         .filter(({ en }) => en.split(" ").length > 6)
         .filter(({ bn }) => !/[\u0980-\u09FF]/.test(bn));
       expect(missing).toEqual([]);
-    },
-  );
+    });
+  });
 });
 
-describe("question schema", () => {
-  const problem = QUESTIONS[0];
+describe("answer schema", () => {
+  const problem = ANSWERS[0];
 
   it("rejects a problem without a reference solution", () => {
-    expect(questionSchema.safeParse({ ...problem, solution: undefined }).success).toBe(false);
+    expect(answerSchema.safeParse({ ...problem, solution: undefined }).success).toBe(false);
   });
   it("rejects a problem that skips the breakdown", () => {
     const sections = problem.sections.filter((section) => section.id !== "breakdown");
-    expect(questionSchema.safeParse({ ...problem, sections }).success).toBe(false);
+    expect(answerSchema.safeParse({ ...problem, sections }).success).toBe(false);
   });
   it("rejects text that is missing a language", () => {
-    expect(questionSchema.safeParse({ ...problem, title: { en: "Only English" } }).success).toBe(false);
+    expect(answerSchema.safeParse({ ...problem, shortAnswer: { en: "Only English" } }).success).toBe(false);
+  });
+  it("rejects a visual that names an unknown component", () => {
+    const visual = { type: "visual", component: "script", code: "alert(1)" };
+    const sections = [...problem.sections, { id: "extra", title: { en: "x", bn: "x" }, blocks: [visual] }];
+    expect(answerSchema.safeParse({ ...problem, sections }).success).toBe(false);
   });
 });
 
-function hasCompiler(): boolean {
-  try {
-    execFileSync("g++", ["--version"], { stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
+const run = promisify(execFile);
+const hasCompiler = await run("g++", ["--version"]).then(
+  () => true,
+  () => false,
+);
+
+async function compileAndRun(folder: string, source: string, flags: string[] = []): Promise<string> {
+  const binary = path.join(folder, path.basename(source, ".cpp"));
+  await run("g++", ["-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror", ...flags, source, "-o", binary]);
+  return (await run(binary)).stdout;
 }
 
-describe.skipIf(!hasCompiler())("C++ reference solutions", () => {
-  const expected: Record<string, string> = {
-    "binary-search": "3\n-1\n-1\n",
-    "valid-parentheses": "true\nfalse\nfalse\n",
-  };
-
-  it.concurrent.each(QUESTIONS.filter((question) => question.solution))(
-    "$slug compiles without warnings and prints the documented output",
-    ({ slug, solution }) => {
+describe.skipIf(!hasCompiler)("C++ reference solutions", () => {
+  it.concurrent.each(slugs.filter((slug) => Number(slug.slice(4)) <= 35))(
+    "%s prints the documented output and agrees with a brute-force check",
+    async (slug) => {
+      const { solution } = await loadAnswer(slug);
       const folder = mkdtempSync(path.join(tmpdir(), "conceptly-"));
       try {
         const source = path.join(folder, "solution.cpp");
-        const binary = path.join(folder, "solution");
         writeFileSync(source, solution?.code ?? "");
-        execFileSync("g++", ["-std=c++17", "-Wall", "-Wextra", "-Werror", source, "-o", binary]);
-        expect(execFileSync(binary, { encoding: "utf8" })).toBe(expected[slug]);
+        const test = path.join(CPP_FOLDER, `${slug}.cpp`);
+        expect(existsSync(test), `${slug} needs ${test}`).toBe(true);
+        const [output] = await Promise.all([
+          compileAndRun(folder, source),
+          compileAndRun(folder, test, [`-DSOLUTION="${source}"`, "-fsanitize=undefined,address"]),
+        ]);
+        expect(output).toBe(readFileSync(path.join(CPP_FOLDER, `${slug}.out`), "utf8"));
       } finally {
         rmSync(folder, { recursive: true, force: true });
       }
     },
-    30_000,
+    90_000,
   );
 });

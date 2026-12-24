@@ -1,7 +1,7 @@
 import "server-only";
 import { createHighlighterCore, type HighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
-import type { CodeLanguage } from "@/domain/question";
+import type { CodeLanguage } from "@/domain/answer";
 
 export interface HighlightedToken {
   text: string;

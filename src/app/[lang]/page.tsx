@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { primaryButton, secondaryButton } from "@/components/ui/button-styles";
-import { Visual } from "@/components/visuals/registry";
+import { Simulation } from "@/components/visuals/registry";
 import { routes } from "@/config/routes";
 import { isLang } from "@/domain/localized";
 import { getDictionary } from "@/i18n";
@@ -15,8 +15,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = getDictionary(lang);
-  const [categories, questions] = await Promise.all([listCategories(lang), listQuestions(lang)]);
-  const timedProblem = questions.find((question) => question.kind === "problem");
+  const [categories, questions] = await Promise.all([listCategories(lang), listQuestions("dsa")]);
+  const timedProblem = questions.find((question) => question.answer?.kind === "problem");
 
   return (
     <>
@@ -40,7 +40,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {t.home.demoTitle}
           </h2>
           <p className="mb-5 mt-1 text-[0.9375rem] text-muted">{t.home.demoCaption}</p>
-          <Visual id="binary-search" lang={lang} t={t.player} />
+          <Simulation id="binary-search" lang={lang} t={t.player} />
         </section>
       </section>
 
@@ -89,8 +89,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p className="mt-1 text-muted">{category.description}</p>
               <p className="mt-2 font-label text-[0.9375rem] text-accent">
                 {fill(t.bank.count, {
-                  available: formatNumber(category.available, lang),
-                  planned: formatNumber(category.planned, lang),
+                  total: formatNumber(category.total, lang),
+                  answered: formatNumber(category.answered, lang),
                 })}
               </p>
             </li>
