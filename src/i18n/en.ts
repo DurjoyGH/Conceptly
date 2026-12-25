@@ -72,7 +72,7 @@ export const en = {
     ],
     minute: "{n} min",
     categoriesTitle: "Six areas interviewers ask about",
-    categoriesLead: "300 questions, 50 in each area. Full answers are ready for data structures and algorithms. The other areas list their questions for now.",
+    categoriesLead: "300 questions, 50 in each area. Full answers are ready for data structures and algorithms and for object-oriented programming. The other areas list their questions for now.",
   },
   bank: {
     title: "Question bank",
@@ -174,6 +174,15 @@ export const en = {
     back: "back",
     empty: "empty",
     loading: "Loading the diagram",
+    lines: "Lines",
+    relations: {
+      inherits: "inherits from",
+      implements: "implements",
+      association: "knows",
+      aggregation: "groups, does not own",
+      composition: "owns",
+      depends: "uses",
+    },
   },
   errors: {
     notFoundTitle: "This page does not exist",

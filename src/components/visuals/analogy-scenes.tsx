@@ -277,4 +277,105 @@ export const SCENES: Record<AnalogyScene, (part: PartOf) => ReactNode> = {
       )}
     </>
   ),
+  blueprint: (part) => (
+    <>
+      {part(
+        0,
+        <>
+          <path d="M14 34h84v86H14z" {...shape} />
+          <path d="M28 74 56 50l28 24v34H28zM48 108V88h16v20M14 44h84" {...stroke} />
+        </>,
+      )}
+      {part(
+        1,
+        <>
+          <path d="M126 62 151 40l25 22v30h-50zM184 100l20-18 20 18v30h-40z" {...shape} />
+          <path d="M144 92V74h14v18M198 130v-16h12v16" {...stroke} />
+        </>,
+      )}
+      {part(
+        2,
+        <>
+          <rect x="186" y="34" width="38" height="24" rx="4" {...shape} />
+          <path d="M205 58v18M200 41v10M212 41h-5v4h5v6h-5" {...stroke} />
+        </>,
+      )}
+    </>
+  ),
+  "cash-machine": (part) => (
+    <>
+      {part(
+        0,
+        <>
+          <circle cx="34" cy="48" r="14" {...shape} />
+          <path d="M12 128V96c0-26 44-26 44 0v32M56 92l22-10" {...shape} />
+        </>,
+      )}
+      {part(
+        1,
+        <>
+          <rect x="88" y="26" width="62" height="106" rx="6" {...shape} />
+          <path d="M98 38h42v26H98zM100 76h8M115 76h8M130 76h8M100 88h8M115 88h8M130 88h8M100 110h38" {...stroke} />
+        </>,
+      )}
+      {part(
+        2,
+        <>
+          <rect x="166" y="46" width="60" height="72" rx="6" {...shape} />
+          <circle cx="196" cy="82" r="16" {...stroke} />
+          <path d="M196 66v32M180 82h32M176 118v10M216 118v10" {...stroke} />
+        </>,
+      )}
+    </>
+  ),
+  "travel-adapter": (part) => (
+    <>
+      {part(
+        0,
+        <>
+          <rect x="34" y="54" width="42" height="42" rx="8" {...shape} />
+          <path d="M76 66h16M76 84h16M34 75C14 75 24 116 8 120" {...stroke} />
+        </>,
+      )}
+      {part(
+        1,
+        <>
+          <rect x="104" y="46" width="44" height="58" rx="8" {...shape} />
+          <path d="M112 66h8M112 84h8M148 60h14M148 75h14M148 90h14" {...stroke} />
+        </>,
+      )}
+      {part(
+        2,
+        <>
+          <rect x="178" y="36" width="50" height="78" rx="8" {...shape} />
+          <path d="M194 60h18M194 75h18M194 90h18" {...stroke} />
+        </>,
+      )}
+    </>
+  ),
+  newsletter: (part) => (
+    <>
+      {part(
+        0,
+        <>
+          <rect x="12" y="38" width="62" height="78" rx="4" {...shape} />
+          <path d="M22 52h42M22 66h18v18H22zM48 68h16M48 80h16M22 96h42M22 106h30" {...stroke} />
+        </>,
+      )}
+      {part(
+        1,
+        <>
+          <rect x="92" y="28" width="54" height="94" rx="4" {...shape} />
+          <path d="M102 46h6M116 46h20M102 64h6M116 64h20M102 82h6M116 82h20M102 100h6M116 100h20" {...stroke} />
+        </>,
+      )}
+      {part(
+        2,
+        <>
+          <path d="M170 34h44v26h-44zM170 96h44v26h-44z" {...shape} />
+          <path d="M170 34l22 16 22-16M170 96l22 16 22-16M146 62l18-12M146 88l18 16" {...stroke} />
+        </>,
+      )}
+    </>
+  ),
 };

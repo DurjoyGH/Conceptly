@@ -1,17 +1,17 @@
 # Graph Report - Conceptly  (2026-12-26)
 
 ## Corpus Check
-- 325 files · ~458,037 words
+- 383 files · ~588,875 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 38 file(s) not represented in the graph (top: .out 35, .example 1, (none) 1)
 
 ## Summary
-- 3149 nodes · 7491 edges · 164 communities (150 shown, 14 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 336 edges (avg confidence: 0.86)
+- 3649 nodes · 8951 edges · 180 communities (166 shown, 14 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 342 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3daa3c19`
+- Built from commit: `656cc362`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,8 +20,8 @@
 - frame
 - validate-coverage-ledger.cjs
 - validate-findings.cjs
-- trace-player.tsx
-- [category]/page.tsx
+- marks.tsx
+- localized.ts
 - steps
 - run-agents.cjs
 - plan-units.cjs
@@ -36,7 +36,7 @@
 - security-diff-review
 - safe-open.test.cjs
 - omp-source.py
-- 23.ts
+- dsa/23.ts
 - cross-unit.test.cjs
 - answer-block.tsx
 - build-packet.test.cjs
@@ -50,17 +50,17 @@
 - question-repository.ts
 - Security Audit
 - security-unit-review
-- ref_node_test
+- run
 - Framework and server security defaults
 - target-files.test.cjs
 - db/import-content.ts
-- localized.ts
-- [slug]/page.tsx
+- builders.ts
+- highlight.ts
 - growth-chart.tsx
 - collect
 - solution-panel.tsx
 - properties
-- token-bucket.tsx
+- visuals.test.tsx
 - compilerOptions
 - validate-coverage-ledger.test.cjs
 - check.hpp
@@ -76,12 +76,12 @@
 - visual.ts
 - Desktop, Mobile, and Local IPC Hunting
 - Diff review mode
-- run-agents.test.cjs
+- release-rollback.tsx
 - review-schema.json
-- 28.ts
+- dsa/28.ts
 - Vulnerability Hunting
-- 06.ts
-- react
+- dsa/06.ts
+- binary-search.tsx
 - AI, LLM, and Agent Hunting
 - Client-Side and Browser Hunting
 - Data Isolation and Lifecycle Hunting
@@ -100,7 +100,7 @@
 - Validation, Structured Output, Verification, and Reporting
 - scripts
 - Writing an answer
-- token-bucket.tsx
+- clarity-hero.tsx
 - steps
 - Cross-unit pass of a security audit
 - Security review of one unit of code
@@ -126,7 +126,7 @@
 - eslint.config.mjs
 - env
 - create-fixture.sh
-- fill
+- react
 - Entry-point inventory of a security audit
 - Lifecycle inventory of a security audit
 - @playwright/test
@@ -141,7 +141,7 @@
 - candidate-rules.md
 - .letters
 - Core principles
-- target-files.cjs
+- vars
 - 40.ts
 - 21.ts
 - 26.ts
@@ -149,20 +149,20 @@
 - 38.ts
 - 43.ts
 - SlowCache
-- host-contract.test.cjs
-- 20.ts
-- 30.ts
+- validate-findings.test.cjs
+- gate.test.cjs
+- classes
 - 22.ts
 - 33.ts
-- omp-source.test.py
+- PanelLabel
 - dsa-21.cpp
 - 45.ts
-- Delegation to subagents
+- visuals.test.ts
 - dsa-23.cpp
-- 32.ts
-- 41.ts
-- 48.ts
-- runSelfTest
+- snippets.test.ts
+- classes-panel.tsx
+- trace
+- oop/37.ts
 - dsa-26.cpp
 - main
 - bruteForce
@@ -170,37 +170,53 @@
 - dsa-30.cpp
 - bruteForce
 - preflightJsonText
-- record
+- ClassSpecs
 - main
 - pathTo
 - bruteForce
 - main
-- runAll
-- startProbes
-- crossChecks
+- objects-panel.tsx
+- oop/24.ts
+- graph-panel.tsx
+- trace-player.tsx
+- bracket-stack.tsx
+- oop/45.ts
+- oop/44.ts
+- mergeReplies
+- oop/05.ts
+- oop/19.ts
+- oop/26.ts
+- oop/27.ts
+- oop/30.ts
+- oop/20.ts
+- oop/33.ts
+- show
+- parsers.cjs
+- enforceJsonTextLimits
+- Seat
 
 ## God Nodes (most connected - your core abstractions)
-1. `text()` - 196 edges
-2. `frame()` - 134 edges
-3. `array()` - 76 edges
-4. `range()` - 64 edges
-5. `AnswerInput` - 56 edges
-6. `vars()` - 53 edges
-7. `react` - 52 edges
-8. `trace()` - 51 edges
-9. `cite()` - 51 edges
-10. `FrameInput` - 50 edges
+1. `text()` - 276 edges
+2. `frame()` - 183 edges
+3. `AnswerInput` - 108 edges
+4. `cite()` - 101 edges
+5. `trace()` - 96 edges
+6. `vars()` - 89 edges
+7. `array()` - 84 edges
+8. `classes()` - 78 edges
+9. `range()` - 64 edges
+10. `objects()` - 61 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Writing an answer` --references--> `AnswerInput`  [INFERRED]
   docs/writing-answers.md → src/domain/answer.ts
 - `Visuals` --references--> `array()`  [INFERRED]
   docs/writing-answers.md → src/content/answers/builders.ts
-- `Visuals` --references--> `trace()`  [INFERRED]
+- `Visuals` --references--> `classes()`  [INFERRED]
   docs/writing-answers.md → src/content/answers/builders.ts
-- `Steps` --references--> `Limits`  [INFERRED]
-  .claude/skills/security-audit/UNIT-REVIEW.md → src/content/answers/dsa/21.ts
 - `Visuals` --references--> `queue()`  [INFERRED]
+  docs/writing-answers.md → src/content/answers/builders.ts
+- `Visuals` --references--> `objects()`  [INFERRED]
   docs/writing-answers.md → src/content/answers/builders.ts
 
 ## Import Cycles
@@ -211,135 +227,135 @@
 - **Six Question Categories** — claude_data_structures_algorithms_problem_solving, claude_object_oriented_programming, claude_system_design, claude_database_design, claude_web_application_security, claude_api_design_optimization_devops_testing_deployment_monitoring [EXTRACTED 1.00]
 - **Visual Learning Toolkit** — claude_interactive_diagrams, claude_visual_analogies, claude_step_by_step_visual_explanations, claude_educational_animations [INFERRED 0.95]
 
-## Communities (164 total, 14 thin omitted)
+## Communities (180 total, 14 thin omitted)
 
 ### Community 0 - "CLAUDE.md — Conceptly"
 Cohesion: 0.06
 Nodes (46): CLAUDE.md — Conceptly, Accessibility (WCAG 2.2 AA), Answer Content Structure, Category: API Design, Optimization, DevOps, Testing, Deployment & Monitoring, Bilingual Content (English & Bengali), C++ Code Viewer, graphify Skill (/graphify trigger), Cloudflare Security Audit Skill (+38 more)
 
 ### Community 1 - "frame"
-Cohesion: 0.06
-Nodes (66): array(), frame(), range(), record(), panels(), answer, isLetterOrDigit(), nameOf() (+58 more)
+Cohesion: 0.04
+Nodes (95): array(), frame(), map(), Marks, range(), toValue(), answer, record() (+87 more)
 
 ### Community 2 - "validate-coverage-ledger.cjs"
-Cohesion: 0.13
-Nodes (41): artifactFileProblem(), ASSIGNED_STATUSES, ATTEMPT_FIELDS, ATTEMPT_STATUSES, canonicalCoverageId(), collectUnitErrors(), createErrorList(), encodeCanonicalRef() (+33 more)
+Cohesion: 0.12
+Nodes (44): artifactFileProblem(), ASSIGNED_STATUSES, ATTEMPT_FIELDS, ATTEMPT_STATUSES, canonicalCoverageId(), collectUnitErrors(), createErrorList(), crossChecks() (+36 more)
 
 ### Community 3 - "validate-findings.cjs"
-Cohesion: 0.05
-Nodes (71): canonicalKey(), append(), encode(), codePointLength(), collect(), collectDataLimitErrors(), collectFindingSemanticErrors(), collectSchemaErrors() (+63 more)
+Cohesion: 0.10
+Nodes (42): canonicalKey(), append(), encode(), codePointLength(), collect(), collectDataLimitErrors(), collectFindingSemanticErrors(), collectSchemaErrors() (+34 more)
 
-### Community 4 - "trace-player.tsx"
-Cohesion: 0.07
-Nodes (58): motion, loadMotion(), ArrayPanel(), isWide(), edgeId(), elements(), Graph, GraphPanel() (+50 more)
+### Community 4 - "marks.tsx"
+Cohesion: 0.15
+Nodes (19): IntervalsPanel(), left(), Link, LinkedListPanel(), at(), valueOf(), linkPath(), List (+11 more)
 
-### Community 5 - "[category]/page.tsx"
-Cohesion: 0.13
-Nodes (28): CategoryPage(), ensureStatic, generateMetadata(), loadCategory(), Props, ensureStatic, generateMetadata(), Props (+20 more)
+### Community 5 - "localized.ts"
+Cohesion: 0.06
+Nodes (51): contentSecurityPolicy, nextConfig, next, CategoryPage(), ensureStatic, generateMetadata(), loadCategory(), Props (+43 more)
 
 ### Community 6 - "steps"
 Cohesion: 0.05
 Nodes (42): defaults, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, run (+34 more)
 
 ### Community 7 - "run-agents.cjs"
-Cohesion: 0.10
-Nodes (14): agentConfig(), agyStartupChain, childProcess, crypto, effortOf(), EXIT, fs, http (+6 more)
+Cohesion: 0.06
+Nodes (48): agentConfig(), agyEffortArgs(), agyRecordedEffort(), agySettings(), agyStartupChain, checkOpenCodeModel(), childProcess, crypto (+40 more)
 
 ### Community 8 - "plan-units.cjs"
 Cohesion: 0.06
-Nodes (47): configRoutes(), trackedFiles(), findThreatModelPath(), rethrowRefused(), linkSummary(), readOpen(), blobId(), build() (+39 more)
+Nodes (58): configRoutes(), trackedFiles(), classify(), findThreatModelPath(), focusThreatModel(), label(), rethrowRefused(), linkSummary() (+50 more)
 
 ### Community 9 - "gate.cjs"
-Cohesion: 0.05
-Nodes (76): invalidReply(), applyVerdicts(), CHANGES, CHECK_FIELDS, checkLocation(), CONFIDENCES, copilotReply(), countLines() (+68 more)
+Cohesion: 0.08
+Nodes (54): invalidReply(), applyVerdicts(), CHECK_FIELDS, cleanText(), copilotReply(), crypto, decide(), embeddedObjects() (+46 more)
 
 ### Community 10 - "scan-deps.test.cjs"
 Cohesion: 0.06
-Nodes (37): BY_ECOSYSTEM, IMPORT_NAMES, importName(), parserKind(), PARSERS, bunLock(), composerLock(), EXIT (+29 more)
+Nodes (32): bunLock(), composerLock(), EXIT, gemfileLock(), goMod(), gradleLock(), jsonc(), mixLock() (+24 more)
 
 ### Community 11 - "build-packet.cjs"
-Cohesion: 0.09
-Nodes (44): build(), byteOrder(), changedRanges(), compileGlob(), crypto, DOC_FILE, fence(), focusThreatModel() (+36 more)
+Cohesion: 0.07
+Nodes (51): build(), byteOrder(), changedRanges(), compileGlob(), crypto, DOC_FILE, fence(), formatRanges() (+43 more)
 
 ### Community 12 - "advise.cjs"
-Cohesion: 0.10
-Nodes (27): advise(), containerSigns(), COST, estimate(), execution(), fs, git(), hoursOf() (+19 more)
+Cohesion: 0.07
+Nodes (42): advise(), containerSigns(), COST, estimate(), execution(), fs, git(), hoursOf() (+34 more)
 
 ### Community 13 - "ref_node_os"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (14): cache, configFiles(), filePattern(), FRAMEWORK_LIMITS, frameworkParts(), frameworkSection(), fs, path (+6 more)
 
 ### Community 14 - "answer.ts"
-Cohesion: 0.07
-Nodes (69): ArrayOptions, Cell, Label, map(), Marks, Panel, toValue(), trace() (+61 more)
+Cohesion: 0.06
+Nodes (41): answer, answer, SAMPLE, answer, draw(), List, Positions, record() (+33 more)
 
 ### Community 15 - "text"
-Cohesion: 0.07
-Nodes (49): cells(), text(), answer, explainMerge(), record(), markOf(), panels(), show() (+41 more)
+Cohesion: 0.08
+Nodes (44): text(), answer, explainMerge(), record(), markOf(), panels(), show(), Window (+36 more)
 
 ### Community 16 - "scan-deps.cjs"
 Cohesion: 0.09
-Nodes (26): advisories(), behindOf(), CARET, childOf(), childProcess, CRATES_IO, ECOSYSTEM, fetchSources() (+18 more)
+Nodes (23): advisories(), CARET, childOf(), childProcess, CRATES_IO, ECOSYSTEM, fetchSources(), fixedVersions() (+15 more)
 
 ### Community 17 - "security-diff-review"
 Cohesion: 0.06
 Nodes (32): expire_in, paths, reports, when, .get-skill, artifacts, job, codequality (+24 more)
 
 ### Community 18 - "safe-open.test.cjs"
-Cohesion: 0.09
-Nodes (25): createOpener(), closeAndThrow(), followLink(), openNoFollow(), openWithIdentityCheck(), openWithoutFollowing(), regularFileRefusal(), defaultOpener (+17 more)
+Cohesion: 0.10
+Nodes (24): createOpener(), closeAndThrow(), followLink(), openNoFollow(), openWithIdentityCheck(), openWithoutFollowing(), regularFileRefusal(), defaultOpener (+16 more)
 
 ### Community 19 - "omp-source.py"
-Cohesion: 0.21
-Nodes (8): audit_source(), _format(), _lines(), _matches(), _open(), _parts(), use_audit_roots(), Native OMP reviewers
+Cohesion: 0.08
+Nodes (17): audit_source(), _format(), _lines(), _matches(), _open(), _parts(), OmpSourceTest, use_audit_roots() (+9 more)
 
-### Community 20 - "23.ts"
-Cohesion: 0.09
-Nodes (36): Visuals, queue(), stack(), answer, callsLabel, childrenOf(), draw(), add() (+28 more)
+### Community 20 - "dsa/23.ts"
+Cohesion: 0.07
+Nodes (41): queue(), answer, childrenText(), DrawnNodes, drawnNodes(), visit(), record(), draw() (+33 more)
 
 ### Community 21 - "cross-unit.test.cjs"
-Cohesion: 0.06
-Nodes (74): reviewerSection(), endMarker(), linkFlag(), linksAccepted(), ADVISORIES, advisoryItems(), advisorySeverity(), CHAINS (+66 more)
+Cohesion: 0.07
+Nodes (69): render(), reviewerSection(), endMarker(), ADVISORIES, advisoryItems(), advisorySeverity(), CHAINS, chosenAdvisories() (+61 more)
 
 ### Community 22 - "answer-block.tsx"
-Cohesion: 0.10
-Nodes (32): AnswerBody(), ensureStatic, generateMetadata(), generateStaticParams(), Props, shorten(), AnswerBlock(), Complexity() (+24 more)
+Cohesion: 0.09
+Nodes (39): AnswerBody(), ensureStatic, generateMetadata(), generateStaticParams(), loadQuestion(), Props, shorten(), AnswerBlock() (+31 more)
 
 ### Community 23 - "build-packet.test.cjs"
-Cohesion: 0.10
-Nodes (20): classify(), assert, BASE_VARIABLES, commit(), crypto, { execFileSync, spawnSync }, fs, git() (+12 more)
+Cohesion: 0.11
+Nodes (17): assert, BASE_VARIABLES, commit(), crypto, { execFileSync, spawnSync }, fs, git(), makeRepo() (+9 more)
 
 ### Community 24 - "merge-units.cjs"
-Cohesion: 0.10
-Nodes (42): cleanText(), code(), coverageNotes(), md(), normaliseFinding(), normaliseReview(), readVerdicts(), renderMarkdown() (+34 more)
+Cohesion: 0.09
+Nodes (36): code(), coverageNotes(), dedupe(), md(), renderMarkdown(), renderReport(), BASELINE_FIELDS, BLAST_RADIUS (+28 more)
 
 ### Community 25 - "params.ts"
-Cohesion: 0.26
-Nodes (16): GET(), GET(), GET(), GET(), LANGS, langQuery, listQuery, parseLang() (+8 more)
+Cohesion: 0.23
+Nodes (18): GET(), GET(), GET(), GET(), localize(), langQuery, listQuery, parseLang() (+10 more)
 
 ### Community 26 - "Unit review mode"
-Cohesion: 0.08
-Nodes (27): Chain step, Companion sections, Cross-unit pass, Dependency check, Dependency parsers, Entry-point pass, Failures, History lens (+19 more)
+Cohesion: 0.09
+Nodes (22): Chain step, Companion sections, Cross-unit pass, Dependency check, Dependency parsers, Entry-point pass, Failures, History lens (+14 more)
 
 ### Community 27 - "org-context.test.cjs"
 Cohesion: 0.11
-Nodes (18): contextSection(), crypto, fromText(), fs, ORG_LIMITS, parseContext(), path, readContext() (+10 more)
+Nodes (19): codeWords(), contextSection(), crypto, fromText(), fs, ORG_LIMITS, parseContext(), path (+11 more)
 
 ### Community 28 - "layout.tsx"
-Cohesion: 0.13
-Nodes (18): hindSiliguri, jetBrainsMono, RootLayout(), shareTech, viewport, Logo(), SiteFooter(), SiteHeader() (+10 more)
+Cohesion: 0.18
+Nodes (14): lucide-react, LanguageSwitch(), rememberLang(), SiteHeader(), readTheme(), restoreTheme(), saveTheme(), ThemeScript() (+6 more)
 
 ### Community 29 - "attack-classes.cjs"
 Cohesion: 0.11
-Nodes (33): blockWords(), candidateRules(), classBlock(), codeWords(), COMPANION_FILES, COMPANION_LIMITS, companionCache, companionParts() (+25 more)
+Nodes (31): blockWords(), candidateRules(), classBlock(), COMPANION_FILES, COMPANION_LIMITS, companionCache, companionParts(), companionScores() (+23 more)
 
 ### Community 30 - "safe-git.cjs"
 Cohesion: 0.13
 Nodes (22): configEnv(), discoveryRoot(), DRIVER_KEYS, driverOverrides(), { execFileSync }, FIXED_CONFIG, FIXED_ENV, fs (+14 more)
 
 ### Community 31 - "question-repository.ts"
-Cohesion: 0.12
-Nodes (15): AnsweredQuestion, answerSchema, AnswerSummary, PublicAnswer, Solution, questionSchema, createBundledQuestionRepository(), findAnswer() (+7 more)
+Cohesion: 0.13
+Nodes (15): AnsweredQuestion, AnswerSummary, PublicAnswer, Solution, questionSchema, createBundledQuestionRepository(), findAnswer(), createMongoQuestionRepository() (+7 more)
 
 ### Community 32 - "Security Audit"
 Cohesion: 0.13
@@ -349,29 +365,29 @@ Nodes (15): Anti-patterns, Choose a workflow, Cost budget, Coverage and prior ru
 Cohesion: 0.09
 Nodes (22): exit_codes, access, expire_in, paths, when, .get-skill, if, security-unit-review (+14 more)
 
-### Community 34 - "ref_node_test"
-Cohesion: 0.19
-Nodes (12): main(), parseArgs(), render(), run(), sizeText(), assert, fetchZip(), fs (+4 more)
+### Community 34 - "run"
+Cohesion: 0.28
+Nodes (9): behindOf(), main(), majorOf(), outdated(), parseArgs(), render(), run(), sizeText() (+1 more)
 
 ### Community 35 - "Framework and server security defaults"
 Cohesion: 0.09
 Nodes (21): Caddy, Cloudflare API in CI, Cloudflare Pages and static assets, Cloudflare Workers runtime, Cloudflare Workers services, Cloudflare Workers (wrangler), cloudflared, Django (+13 more)
 
 ### Community 36 - "target-files.test.cjs"
-Cohesion: 0.11
-Nodes (19): readTarget(), assert, assertStop(), canaryFiles(), crypto, diffRepo(), { execFileSync, spawnSync }, fs (+11 more)
+Cohesion: 0.13
+Nodes (16): assert, assertStop(), canaryFiles(), crypto, diffRepo(), { execFileSync, spawnSync }, fs, git() (+8 more)
 
 ### Community 37 - "db/import-content.ts"
-Cohesion: 0.16
-Nodes (24): mongodb, server-only, main(), Answer, Question, loadBundledContent(), connect(), getCollections() (+16 more)
+Cohesion: 0.20
+Nodes (21): mongodb@^8.0.0, mongodb, server-only, main(), Answer, Question, loadBundledContent(), connect() (+13 more)
 
-### Community 38 - "localized.ts"
-Cohesion: 0.10
-Nodes (33): contentSecurityPolicy, nextConfig, lucide-react, next, ART, faint, lit, TAB_POSITION (+25 more)
+### Community 38 - "builders.ts"
+Cohesion: 0.02
+Nodes (160): ArrayOptions, Cell, ClassLink, ClassNode, ClassSpec, Label, NamedMarks, objects() (+152 more)
 
-### Community 39 - "[slug]/page.tsx"
-Cohesion: 0.08
-Nodes (23): CATEGORIES, CodeLanguage, LocalizedQuestion, VisualBlock, Category, isLocalizedText(), Localize, localize() (+15 more)
+### Community 39 - "highlight.ts"
+Cohesion: 0.28
+Nodes (5): shiki, CodeLanguage, getHighlighter(), highlightCode(), HighlightedToken
 
 ### Community 40 - "growth-chart.tsx"
 Cohesion: 0.16
@@ -382,16 +398,16 @@ Cohesion: 0.18
 Nodes (19): allPypi(), collect(), directNames(), isCratesIo(), isPrivate(), isPublicNpmRegistry(), mavenPrivate(), npmPrivate() (+11 more)
 
 ### Community 42 - "solution-panel.tsx"
-Cohesion: 0.13
-Nodes (23): react, CodeBlock(), CopyButton(), fetchSolution(), LoadState, RevealedCode(), SolutionPanel(), SolutionProps (+15 more)
+Cohesion: 0.10
+Nodes (31): vitest, CodeBlock(), CopyButton(), fetchSolution(), LoadState, RevealedCode(), SolutionPanel(), SolutionProps (+23 more)
 
 ### Community 43 - "properties"
 Cohesion: 0.11
 Nodes (19): type, type, type, type, type, type, properties, type (+11 more)
 
-### Community 44 - "token-bucket.tsx"
-Cohesion: 0.21
-Nodes (13): cell(), COPY, CUSTOMERS, KEYWORDS, ORDERS, SourceTable(), SqlJoinsVisual(), Customer (+5 more)
+### Community 44 - "visuals.test.tsx"
+Cohesion: 0.08
+Nodes (32): cell(), COPY, CUSTOMERS, KEYWORDS, ORDERS, SourceTable(), SqlJoinsVisual(), Action (+24 more)
 
 ### Community 45 - "compilerOptions"
 Cohesion: 0.11
@@ -411,23 +427,23 @@ Nodes (24): BUDGET_RULE, CANDIDATE, CONDITIONAL, CONFIDENCE, CONTROL_EXISTS, DAT
 
 ### Community 49 - "package.json"
 Cohesion: 0.08
-Nodes (34): devDependencies, jsdom@^31.3.0, tailwindcss@4.3.3, @tailwindcss/turbopack@4.3.3, @testing-library/react@^16.3.3, @testing-library/user-event@^14.6.15, tsx@^4.23.16, @types/d3-hierarchy@^3.1.7 (+26 more)
+Nodes (32): devDependencies, jsdom@^31.3.0, tailwindcss@4.3.3, @tailwindcss/turbopack@4.3.3, @testing-library/react@^16.3.3, @testing-library/user-event@^14.6.15, tsx@^4.23.16, @types/d3-hierarchy@^3.1.7 (+24 more)
 
 ### Community 50 - "safe-git.test.cjs"
 Cohesion: 0.16
 Nodes (14): assert, assertAllStop(), { execFileSync, spawnSync }, filesWithCanary(), fs, git(), hostileConfig(), movedWorktree() (+6 more)
 
 ### Community 51 - "merge-units.test.cjs"
-Cohesion: 0.14
-Nodes (12): parseArgs(), assert, FILES, fs, os, path, planOf(), resultsOf() (+4 more)
+Cohesion: 0.05
+Nodes (33): agySelfTest(), openCodeSelfTest(), probeSelfTest(), assert, fs, os, path, { spawnSync } (+25 more)
 
 ### Community 52 - "final-report.cjs"
-Cohesion: 0.10
-Nodes (34): linkReport(), build(), coverageText(), fs, lenses(), lensText(), main(), mergeRuns() (+26 more)
+Cohesion: 0.18
+Nodes (23): linkReport(), build(), coverageText(), fs, lenses(), lensText(), main(), mergeRuns() (+15 more)
 
 ### Community 53 - "bank/index.ts"
-Cohesion: 0.14
-Nodes (8): zod, SOURCE, SourceQuestion, QUESTIONS_PER_CATEGORY, TOTAL_QUESTIONS, DIFFICULTIES, Difficulty, questionSlugSchema
+Cohesion: 0.11
+Nodes (11): zod, SOURCE, SourceQuestion, QUESTIONS_PER_CATEGORY, TOTAL_QUESTIONS, DIFFICULTIES, Difficulty, questionSlugSchema (+3 more)
 
 ### Community 54 - "Cloud and Deployment Hunting"
 Cohesion: 0.15
@@ -443,7 +459,7 @@ Nodes (13): API-key and mTLS attack classes (subagent_type: `general`), Authenti
 
 ### Community 57 - "visual.ts"
 Cohesion: 0.08
-Nodes (27): arrayPanel, cell, cellValue, checkIds(), flowStep, flowVisual, frameSchema, graphPanel (+19 more)
+Nodes (31): arrayPanel, cell, cellValue, checkIds(), CLASS_KINDS, classesPanel, flowStep, flowVisual (+23 more)
 
 ### Community 58 - "Desktop, Mobile, and Local IPC Hunting"
 Cohesion: 0.18
@@ -453,29 +469,29 @@ Nodes (11): Application-state and device-lifecycle attack classes (subagent_type
 Cohesion: 0.17
 Nodes (12): Companion classes and framework defaults, Diff budget, Diff review mode, Gate policy, Inside an existing reviewer, Known findings, Limits, Optional second check (+4 more)
 
-### Community 60 - "run-agents.test.cjs"
-Cohesion: 0.11
-Nodes (15): agyEffortArgs(), agySettings(), HARNESSES, killTree(), runAgent(), agySelfTest(), assert, base (+7 more)
+### Community 60 - "release-rollback.tsx"
+Cohesion: 0.05
+Nodes (50): Choice, Action, ACTIONS, Collection, COLLECTIONS, Copy, COPY, DOCUMENTS (+42 more)
 
 ### Community 61 - "review-schema.json"
 Cohesion: 0.17
 Nodes (11): additionalProperties, type, properties, notes, threat_model_updates, required, $schema, items (+3 more)
 
-### Community 62 - "28.ts"
-Cohesion: 0.16
-Nodes (19): answer, binary(), bitRow(), bitsOf(), PLACES, record(), recordColumns(), panel() (+11 more)
+### Community 62 - "dsa/28.ts"
+Cohesion: 0.39
+Nodes (8): answer, binary(), bitRow(), bitsOf(), PLACES, record(), recordColumns(), panel()
 
 ### Community 63 - "Vulnerability Hunting"
 Cohesion: 0.17
 Nodes (11): Core hunting method — include in every hunter prompt, Core validation rules — include in every hunter prompt, Coverage-critic waves, Local validation boundaries, Parent consolidation and ledger update, Phase 2: Run coverage-led hunting waves, Promotion procedure, Prompt layout (+3 more)
 
-### Community 64 - "06.ts"
-Cohesion: 0.13
-Nodes (13): answer, draw(), idOf(), ListState, newList(), record(), recordLostList(), answer (+5 more)
+### Community 64 - "dsa/06.ts"
+Cohesion: 0.31
+Nodes (7): answer, draw(), idOf(), ListState, newList(), record(), recordLostList()
 
-### Community 65 - "react"
-Cohesion: 0.04
-Nodes (96): Base62EncoderVisual(), COPY, Id, IDS, Player(), BinarySearchVisual(), Copy, COPY (+88 more)
+### Community 65 - "binary-search.tsx"
+Cohesion: 0.07
+Nodes (37): Base62EncoderVisual(), COPY, Id, IDS, Player(), BinarySearchVisual(), Copy, COPY (+29 more)
 
 ### Community 66 - "AI, LLM, and Agent Hunting"
 Cohesion: 0.20
@@ -506,12 +522,12 @@ Cohesion: 0.11
 Nodes (15): @xyflow/react@^13.1.0, @xyflow/react, BOX_STATE, BoxNode, CENTER, edgeTypes, Flow, FlowCanvas() (+7 more)
 
 ### Community 73 - "dependencies"
-Cohesion: 0.10
-Nodes (20): dependencies, cytoscape@^3.35.1, d3-hierarchy@^3.1.3, d3-scale@^4.0.3, d3-shape@^3.2.1, lucide-react@^1.96.0, mongodb@^8.0.0, motion@^15.0.3 (+12 more)
+Cohesion: 0.11
+Nodes (18): dependencies, cytoscape@^3.35.1, d3-hierarchy@^3.1.3, d3-scale@^4.0.3, d3-shape@^3.2.1, lucide-react@^1.96.0, motion@^15.0.3, next@16.5.3 (+10 more)
 
 ### Community 74 - "import.test.ts"
-Cohesion: 0.11
-Nodes (18): vitest, DSA_ANSWERS, ANSWERS, countWords(), toAnswer(), QUESTIONS, questionSlug(), ANSWER_FOLDER (+10 more)
+Cohesion: 0.10
+Nodes (20): DSA_ANSWERS, ANSWERS, answersOf(), countWords(), toAnswer(), OOP_ANSWERS, QUESTIONS, questionSlug() (+12 more)
 
 ### Community 75 - "type"
 Cohesion: 0.20
@@ -546,12 +562,12 @@ Cohesion: 0.22
 Nodes (9): scripts, build, db:import, dev, lint, start, test, test:e2e (+1 more)
 
 ### Community 83 - "Writing an answer"
-Cohesion: 0.11
-Nodes (17): Bengali, Blocks, C++ solutions, Check, English, Facts first, Structure, Writing an answer (+9 more)
+Cohesion: 0.10
+Nodes (18): Bengali, Blocks, C++ solutions, Check, Concept answers, English, Facts first, Structure (+10 more)
 
-### Community 84 - "token-bucket.tsx"
-Cohesion: 0.08
-Nodes (28): ClarityHero(), number(), LINKS, POINTS, STRAY, TANGLED, TREE, VALUES (+20 more)
+### Community 84 - "clarity-hero.tsx"
+Cohesion: 0.14
+Nodes (13): ClarityHero(), number(), LINKS, POINTS, STRAY, TANGLED, TREE, VALUES (+5 more)
 
 ### Community 86 - "steps"
 Cohesion: 0.32
@@ -645,9 +661,9 @@ Nodes (5): DEFAULT_BRANCH, GH_TOKEN, MODEL_API_KEY, PR, env
 Cohesion: 0.40
 Nodes (4): GIT_ATTR_NOSYSTEM, GIT_CONFIG_GLOBAL, GIT_CONFIG_NOSYSTEM, create-fixture.sh script
 
-### Community 111 - "fill"
+### Community 111 - "react"
 Cohesion: 0.07
-Nodes (37): number(), MINUTES, TenMinutes(), minute(), QuestionBrowser(), number(), option(), QuestionRow() (+29 more)
+Nodes (48): react, QuestionPage(), ART, CategoryArt(), faint, lit, CategoryDeck(), TAB_POSITION (+40 more)
 
 ### Community 112 - "Entry-point inventory of a security audit"
 Cohesion: 0.40
@@ -659,7 +675,7 @@ Nodes (4): Lifecycle inventory of a security audit, Output, Rules, What to list
 
 ### Community 114 - "@playwright/test"
 Cohesion: 0.22
-Nodes (5): @playwright/test@^1.66.1, @playwright/test, answered, CATEGORY_PAGES, GROUPS
+Nodes (4): @playwright/test@^1.66.1, @playwright/test, CATEGORY_PAGES, GROUPS
 
 ### Community 115 - "34.ts"
 Cohesion: 0.21
@@ -689,9 +705,9 @@ Nodes (8): main(), main(), balancedByDeleting(), main(), main(), bruteForce(), c
 Cohesion: 0.25
 Nodes (8): Core principles, Follow the repository's threat model, Recommend the smallest effective source fix, Require a boundary and result, Respect source visibility, Separate priority from certainty, Use bounded local evidence, Use the organisation context file
 
-### Community 126 - "target-files.cjs"
-Cohesion: 0.19
-Nodes (11): sameFile(), fs, isInside(), LinksFound, linksSkipped(), linkStop(), openTarget(), path (+3 more)
+### Community 126 - "vars"
+Cohesion: 0.05
+Nodes (50): cells(), vars(), answer, COLUMNS, describePass(), recordLoops(), recordPairing(), own() (+42 more)
 
 ### Community 128 - "40.ts"
 Cohesion: 0.17
@@ -721,17 +737,17 @@ Nodes (12): answer, bucketPanel(), fill(), hashOf(), loadOf(), probe(), recordBa
 Cohesion: 0.23
 Nodes (4): main(), SlowCache, capacity_, items_
 
-### Community 135 - "host-contract.test.cjs"
-Cohesion: 0.15
-Nodes (10): HOST_INSTRUCTIONS, hostMethod(), assert, fs, headings, method, path, test (+2 more)
+### Community 135 - "validate-findings.test.cjs"
+Cohesion: 0.10
+Nodes (25): assert, childEnv(), cliOutput(), confirmed(), errorsFor(), evidence(), fs, hideOpenFlagsPreload() (+17 more)
 
-### Community 136 - "20.ts"
-Cohesion: 0.22
-Nodes (10): answer, childrenText(), DrawnNodes, drawnNodes(), visit(), record(), draw(), SAMPLE (+2 more)
+### Community 136 - "gate.test.cjs"
+Cohesion: 0.08
+Nodes (23): CHANGES, CONFIDENCES, LIMITS, SEVERITIES, assert, evaluateFindings(), finding(), fs (+15 more)
 
-### Community 137 - "30.ts"
-Cohesion: 0.24
-Nodes (9): answer, listBn(), modulesEn(), nodeId(), Pair, Point, record(), graph() (+1 more)
+### Community 137 - "classes"
+Cohesion: 0.10
+Nodes (25): classes(), members(), labelKey(), marked(), addingAType, AFTER, after(), answer (+17 more)
 
 ### Community 138 - "22.ts"
 Cohesion: 0.31
@@ -741,6 +757,10 @@ Nodes (9): answer, nameOf(), panels(), isCounted(), markOf(), marksFor(), record
 Cohesion: 0.33
 Nodes (8): answer, Cursor, letterOf(), nameOf(), record(), show(), markOf(), smallestFirst()
 
+### Community 140 - "PanelLabel"
+Cohesion: 0.22
+Nodes (16): ArrayPanel(), isWide(), GridPanel(), MARK_BOX, MarkText(), PanelLabel(), longest(), Reserve() (+8 more)
+
 ### Community 141 - "dsa-21.cpp"
 Cohesion: 0.42
 Nodes (5): allAbove(), allBelow(), fitsDefinition(), insert(), main()
@@ -749,29 +769,29 @@ Nodes (5): allAbove(), allBelow(), fitsDefinition(), insert(), main()
 Cohesion: 0.33
 Nodes (7): AFTER_INSERT, answer, HEAP, heapPanels(), parentOf(), recordHeapInsert(), recordHeapRemove()
 
-### Community 143 - "Delegation to subagents"
-Cohesion: 0.25
-Nodes (8): Ask the user first, Delegation to subagents, Notes for each harness, Save a reply unchanged, Script: `delegate/run-agents.cjs`, Six-phase audit, The limits of each agent, When you cannot start a subagent
+### Community 143 - "visuals.test.ts"
+Cohesion: 0.14
+Nodes (15): Boxes, ClassLink, ClassNode, FAMILY, Route, routeLinks(), ends(), goesUp() (+7 more)
 
 ### Community 144 - "dsa-23.cpp"
 Cohesion: 0.36
 Nodes (5): countWithSets(), main(), Grid, main(), simulate()
 
-### Community 145 - "32.ts"
-Cohesion: 0.54
-Nodes (7): answer, quote(), quotedBn(), quotedEn(), record(), show(), showFailed()
+### Community 145 - "snippets.test.ts"
+Cohesion: 0.14
+Nodes (16): typescript@^5, typescript, Check, checkCpp(), checkJava(), checkPython(), CHECKS, compile() (+8 more)
 
-### Community 146 - "41.ts"
-Cohesion: 0.39
-Nodes (7): answer, middle(), NUMS, panels(), recordLowEqualsMid(), recordMissedElement(), Search
+### Community 146 - "classes-panel.tsx"
+Cohesion: 0.18
+Nodes (15): ARROWHEAD, ClassBox(), ClassesPanel(), ClassNode, DASHED, DIAMOND, largestOf(), lineProps() (+7 more)
 
-### Community 147 - "48.ts"
-Cohesion: 0.36
-Nodes (7): answer, Call, callTree(), flatten(), recordCalls(), snapshot(), visit()
+### Community 147 - "trace"
+Cohesion: 0.06
+Nodes (48): Visuals, stack(), trace(), answer, callsLabel, childrenOf(), draw(), add() (+40 more)
 
-### Community 148 - "runSelfTest"
-Cohesion: 0.48
-Nodes (7): firstErrorLine(), probeFindings(), runSelfTest(), saysOk(), stepBody(), stepLine(), stepPattern()
+### Community 148 - "oop/37.ts"
+Cohesion: 0.12
+Nodes (17): adapted(), ADAPTER, ADAPTS, answer, behindFacade(), CHECKOUT, EXPECTED, FACADE (+9 more)
 
 ### Community 149 - "dsa-26.cpp"
 Cohesion: 0.53
@@ -797,21 +817,81 @@ Nodes (4): isValid(), main(), orderExists(), Pairs
 Cohesion: 0.38
 Nodes (12): JsonStructureError, preflightJsonText(), beginContainer(), beginString(), beginValue(), closeContainer(), countValue(), currentContainer() (+4 more)
 
-### Community 156 - "record"
-Cohesion: 0.40
-Nodes (4): coinsEn(), record(), table(), show()
+### Community 156 - "ClassSpecs"
+Cohesion: 0.12
+Nodes (14): ClassSpecs, answer, bothDesigns, IMPORTERS, importing(), REFUND_LINKS, REFUNDS, refunds() (+6 more)
 
-### Community 161 - "runAll"
+### Community 161 - "objects-panel.tsx"
+Cohesion: 0.21
+Nodes (13): largestOf(), ObjectBox(), Objects, ObjectsPanel(), names(), Reference, references(), room() (+5 more)
+
+### Community 162 - "oop/24.ts"
+Cohesion: 0.16
+Nodes (14): addingEmployees, ALL, answer, BRANCHES, chain(), Customer, FIRST, LAST_LINE (+6 more)
+
+### Community 163 - "graph-panel.tsx"
 Cohesion: 0.24
-Nodes (11): agyRecordedEffort(), checkOpenCodeModel(), forbidden(), log(), main(), opencodeMajor(), parseArgs(), promptFor() (+3 more)
+Nodes (12): edgeId(), elements(), Graph, GraphPanel(), paint(), stylesheet(), color(), dashes() (+4 more)
 
-### Community 162 - "startProbes"
+### Community 164 - "trace-player.tsx"
+Cohesion: 0.24
+Nodes (10): motion, loadMotion(), LegendContext, loadMotion(), ScenarioPlayer(), TracePlayer(), Frame, Panel (+2 more)
+
+### Community 165 - "bracket-stack.tsx"
+Cohesion: 0.27
+Nodes (11): BracketStackVisual(), update(), Copy, COPY, EXAMPLES, Player(), toneOf(), BracketStep (+3 more)
+
+### Community 166 - "oop/45.ts"
+Cohesion: 0.19
+Nodes (12): ALL, answer, design, FIRST, grace(), hourly(), LINKS, minutes() (+4 more)
+
+### Community 167 - "oop/44.ts"
+Cohesion: 0.20
+Nodes (11): ALL, amountOff, answer, calculate(), values(), everything, Kind, LINKS (+3 more)
+
+### Community 168 - "mergeReplies"
+Cohesion: 0.25
+Nodes (11): checkLocation(), countLines(), locate(), repoIndex(), resolveInRepo(), resolveInSources(), auditScope(), cleanResolution() (+3 more)
+
+### Community 169 - "oop/05.ts"
+Cohesion: 0.18
+Nodes (10): afterInsert, afterPop, afterPushes, answer, COMPOSED, FLEET, fleet(), INHERITED (+2 more)
+
+### Community 170 - "oop/19.ts"
+Cohesion: 0.18
+Nodes (10): answer, campus(), CSE, deleting, MATH, ORDER, ORDER_LINKS, PRODUCTS (+2 more)
+
+### Community 171 - "oop/26.ts"
+Cohesion: 0.18
+Nodes (10): answer, FAX_CHANGED, ROLE_LINKS, ROLES, roles(), ROLES_FAX_CHANGED, splitting, WIDE (+2 more)
+
+### Community 172 - "oop/27.ts"
+Cohesion: 0.18
+Nodes (9): answer, DIRECT, direct(), INVERTED, inverted(), Sender, SMTP, threeIdeas (+1 more)
+
+### Community 173 - "oop/30.ts"
+Cohesion: 0.18
+Nodes (10): answer, HOLDS, PARENTS, PART_LINKS, PARTS, parts(), restructuring, TREE (+2 more)
+
+### Community 174 - "oop/20.ts"
+Cohesion: 0.20
+Nodes (9): answer, ARROWS, CALLERS, GATHERED, gathered(), LINKS, SCATTERED, scattered() (+1 more)
+
+### Community 175 - "oop/33.ts"
+Cohesion: 0.28
+Nodes (8): answer, CALLERS, central(), FACTORY, importers(), REPEATED, repeated(), whoChooses
+
+### Community 176 - "show"
+Cohesion: 0.48
+Nodes (7): nameOf(), namesBn(), namesEn(), record(), cellsWith(), show(), markOf()
+
+### Community 177 - "parsers.cjs"
 Cohesion: 0.33
-Nodes (5): isInside(), randomToken(), realPath(), startProbes(), probes
+Nodes (5): BY_ECOSYSTEM, IMPORT_NAMES, importName(), parserKind(), PARSERS
 
-### Community 163 - "crossChecks"
-Cohesion: 1.00
-Nodes (3): crossChecks(), readFileWithinLimit(), run()
+### Community 178 - "enforceJsonTextLimits"
+Cohesion: 0.83
+Nodes (4): enforceJsonTextLimits(), checkObjectKey(), markArrayItem(), JsonStructureError
 
 ## Ambiguous Edges - Review These
 - `graphify Knowledge Graph Rules` → `Gratify`  [AMBIGUOUS]
@@ -819,24 +899,24 @@ Nodes (3): crossChecks(), readFileWithinLimit(), run()
 
 ## Knowledge Gaps
 - **24 isolated node(s):** `GIT_ATTR_NOSYSTEM`, `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM`, `capacity_`, `items_` (+19 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1276 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1490 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Unit review mode` connect `Unit review mode` to `attack-classes.cjs`, `SKILL.md`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+- **Why does `AnswerInput` connect `builders.ts` to `frame`, `answer.ts`, `text`, `dsa/23.ts`, `dsa/28.ts`, `dsa/06.ts`, `import.test.ts`, `Writing an answer`, `34.ts`, `vars`, `40.ts`, `21.ts`, `26.ts`, `25.ts`, `38.ts`, `43.ts`, `classes`, `22.ts`, `33.ts`, `45.ts`, `snippets.test.ts`, `trace`, `oop/37.ts`, `ClassSpecs`, `oop/24.ts`, `oop/45.ts`, `oop/44.ts`, `oop/05.ts`, `oop/19.ts`, `oop/26.ts`, `oop/27.ts`, `oop/30.ts`, `oop/20.ts`, `oop/33.ts`?**
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `text()` (e.g. with `answer.ts` and `visual.ts`) actually correct?**
   _`text()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `GIT_ATTR_NOSYSTEM`, `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM` to the rest of the system?**
   _24 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CLAUDE.md — Conceptly` be split into smaller, more focused modules?**
   _Cohesion score 0.05870020964360587 - nodes in this community are weakly interconnected._
-- **Why does `Limits` connect `Unit review mode` to `21.ts`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Why does `Unit review mode` connect `Unit review mode` to `merge-units.cjs`, `attack-classes.cjs`, `SKILL.md`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
 - **Should `frame` be split into smaller, more focused modules?**
-  _Cohesion score 0.057297297297297295 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.040366402732494956 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

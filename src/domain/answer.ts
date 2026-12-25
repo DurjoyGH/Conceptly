@@ -8,6 +8,8 @@ export const CODE_LANGUAGES = [
   "sql",
   "javascript",
   "typescript",
+  "java",
+  "python",
   "json",
   "http",
   "yaml",
@@ -26,6 +28,10 @@ export const ANALOGY_SCENES = [
   "wristband",
   "turnstile",
   "assembly-line",
+  "blueprint",
+  "cash-machine",
+  "travel-adapter",
+  "newsletter",
 ] as const;
 export type AnalogyScene = (typeof ANALOGY_SCENES)[number];
 

@@ -76,7 +76,7 @@ export default async function QuestionPage({ params }: Props) {
         </p>
         {/* The original wording, which stays in English on every page. */}
         <div lang="en">
-          <h1 className="mt-2 text-2xl font-semibold leading-snug text-pretty sm:text-[1.75rem]">{question.text}</h1>
+          <h1 className="mt-2 text-2xl font-semibold leading-snug text-pretty wrap-anywhere sm:text-[1.75rem]">{question.text}</h1>
           {question.details && <p className="reading mt-4 text-muted">{question.details}</p>}
         </div>
         <div className="mt-4">

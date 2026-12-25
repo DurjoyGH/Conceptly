@@ -92,6 +92,71 @@ export function vars(values: Record<string, Value>, active: readonly string[] = 
   };
 }
 
+type ClassNode = Panel<"classes">["nodes"][number];
+type ClassLink = NonNullable<Panel<"classes">["links"]>[number];
+type ObjectsSpec = Omit<Panel<"objects">, "kind">;
+/** Ids that carry each mark, such as `{ active: ["circle"], done: ["circle>shape"] }`. */
+export type NamedMarks = Partial<Record<Mark, readonly string[]>>;
+
+function marked<T extends object>(item: T, marks: NamedMarks, key: string): T & { mark?: Mark } {
+  const mark = (Object.keys(marks) as Mark[]).findLast((name) => marks[name]?.includes(key));
+  return mark ? { ...item, mark } : item;
+}
+
+const labelKey = (label: Label) => (typeof label === "string" ? label : label.en);
+
+export interface ClassSpec extends Omit<ClassNode, "id" | "fields" | "methods" | "col" | "row"> {
+  /** Column and row. Half columns are allowed. */
+  at: readonly [col: number, row: number];
+  fields?: readonly Label[];
+  methods?: readonly Label[];
+}
+
+/** Classes by id. Describe them once, then pick the ones each frame shows. */
+export type ClassSpecs = Record<string, ClassSpec>;
+
+/**
+ * A UML class diagram. A link is `"circle implements shape"`, with an optional label after a colon,
+ * such as `"order composition line: 1..*"`. Marks name a class (`circle`), a member (`circle.area()`)
+ * or a link (`circle>shape`).
+ */
+export function classes(specs: ClassSpecs, links: readonly string[], marks: NamedMarks = {}, label?: Label): Panel<"classes"> {
+  const members = (id: string, items: readonly Label[] = []) =>
+    items.map((item) => marked({ text: item }, marks, `${id}.${labelKey(item)}`));
+  return {
+    kind: "classes",
+    ...(label && { label }),
+    nodes: Object.entries(specs).map(([id, { at: [col, row], fields, methods, ...rest }]) =>
+      marked({ ...rest, id, col, row, fields: members(id, fields), methods: members(id, methods) }, marks, id),
+    ),
+    links: links.map((link) => {
+      const [path, note] = link.split(": ");
+      const [from, relation, to] = path.split(" ");
+      return marked(
+        { from, to, relation: relation as ClassLink["relation"], ...(note && { label: note }) },
+        marks,
+        `${from}>${to}`,
+      );
+    }),
+  };
+}
+
+/** Variables and the objects they refer to. Marks name a variable (`a`), an object (`order1`) or a field (`order1.items`). */
+export function objects(spec: ObjectsSpec, marks: NamedMarks = {}): Panel<"objects"> {
+  return {
+    ...spec,
+    kind: "objects",
+    variables: spec.variables.map((variable) => marked(variable, marks, labelKey(variable.name))),
+    objects: spec.objects.map((object) =>
+      marked(
+        { ...object, fields: object.fields?.map((field) => marked(field, marks, `${object.id}.${labelKey(field.name)}`)) },
+        marks,
+        object.id,
+      ),
+    ),
+  };
+}
+
 export function frame(
   title: LocalizedText,
   body: LocalizedText,

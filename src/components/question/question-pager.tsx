@@ -22,7 +22,7 @@ export function QuestionPager(props: {
           <span className="flex items-center gap-1 text-sm text-muted">
             <ArrowLeft aria-hidden size={16} /> {t.previous}
           </span>
-          <span lang="en" className="line-clamp-2 font-medium">
+          <span lang="en" className="line-clamp-2 font-medium wrap-anywhere">
             {previous.text}
           </span>
         </Link>
@@ -32,7 +32,7 @@ export function QuestionPager(props: {
           <span className="flex items-center gap-1 text-sm text-muted sm:justify-end">
             {t.next} <ArrowRight aria-hidden size={16} />
           </span>
-          <span lang="en" className="line-clamp-2 font-medium">
+          <span lang="en" className="line-clamp-2 font-medium wrap-anywhere">
             {next.text}
           </span>
         </Link>

@@ -149,6 +149,34 @@ test("steps through a trace with the keyboard", async ({ page }) => {
   await expect(currentStep(page)).toContainText("The answer is [2, 3]");
 });
 
+test("shows a concept answer without a waiting time, and steps through its class diagram", async ({ page }) => {
+  await page.goto("/en/questions/oop-06");
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await expect(page.locator("#solution")).toHaveCount(0);
+  const diagram = page.locator("figure").filter({ hasText: "One call, and a new class joins later" });
+  const shown = diagram.locator("[data-box]");
+  await expect(shown).toHaveCount(4);
+  const next = diagram.getByRole("button", { name: "Next" });
+  await expect(async () => {
+    await next.press("Enter", { timeout: 1_000 });
+    await expect(currentStep(page)).toContainText("With a CSV object", { timeout: 500 });
+  }).toPass({ timeout: 10_000 });
+  await next.press("Enter");
+  await next.press("Enter");
+  await expect(shown).toHaveCount(5);
+  await expect(diagram.getByText("ExcelExporter → Exporter: implements")).toBeAttached();
+});
+
+test("explains references in memory in Bengali", async ({ page }) => {
+  await page.goto("/bn/questions/oop-14");
+  const memory = page.locator("figure").filter({ hasText: "Cart দুটি, list কয়টি?" });
+  await clickWhenReady(memory.getByText("Deep copy", { exact: true }), () =>
+    expect(memory.getByRole("radio", { name: "Deep copy" })).toBeChecked({ timeout: 500 }),
+  );
+  await expect(currentStep(page)).toContainText("শুরুটা একই");
+  await expect(memory.locator('[data-box="list1"]')).toBeVisible();
+});
+
 test("keeps a scenario picked before the page is interactive", async ({ page }) => {
   let release = () => {};
   const held = new Promise<void>((resolve) => (release = resolve));
@@ -165,8 +193,8 @@ test("keeps a scenario picked before the page is interactive", async ({ page }) 
 });
 
 test("shows an unanswered question without inventing an answer", async ({ page }) => {
-  await page.goto("/en/questions/oop-01");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("What problems does object-oriented programming");
+  await page.goto("/en/questions/system-design-01");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("What is the difference between functional and");
   await expect(page.getByRole("heading", { name: "This answer is not written yet" })).toBeVisible();
   await expect(page.getByRole("timer")).toHaveCount(0);
 });
@@ -178,12 +206,16 @@ test("shows a localized 404 with the right status", async ({ page }) => {
 });
 
 const CATEGORY_PAGES = ["dsa", "oop", "system-design", "database-design", "web-security", "api-devops"];
-const answered = Array.from({ length: 50 }, (_, index) => `/questions/dsa-${String(index + 1).padStart(2, "0")}`);
+const answered = (category: string, from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, index) => `/questions/${category}-${String(from + index).padStart(2, "0")}`);
 const GROUPS = {
   "overview pages": ["", "/categories", ...CATEGORY_PAGES.map((slug) => `/categories/${slug}`), "/questions/api-devops-50"],
-  "answers 1 to 17": answered.slice(0, 17),
-  "answers 18 to 34": answered.slice(17, 34),
-  "answers 35 to 50": answered.slice(34),
+  "DSA answers 1 to 17": answered("dsa", 1, 17),
+  "DSA answers 18 to 34": answered("dsa", 18, 34),
+  "DSA answers 35 to 50": answered("dsa", 35, 50),
+  "OOP answers 1 to 17": answered("oop", 1, 17),
+  "OOP answers 18 to 34": answered("oop", 18, 34),
+  "OOP answers 35 to 50": answered("oop", 35, 50),
 };
 
 for (const lang of ["en", "bn"]) {

@@ -20,6 +20,8 @@ function getHighlighter(): Promise<HighlighterCore> {
       import("shiki/langs/sql.mjs"),
       import("shiki/langs/javascript.mjs"),
       import("shiki/langs/typescript.mjs"),
+      import("shiki/langs/java.mjs"),
+      import("shiki/langs/python.mjs"),
       import("shiki/langs/json.mjs"),
       import("shiki/langs/http.mjs"),
       import("shiki/langs/yaml.mjs"),

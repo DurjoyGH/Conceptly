@@ -73,7 +73,7 @@ export const bn: Dictionary = {
     ],
     minute: "{n} মিনিট",
     categoriesTitle: "ইন্টারভিউয়ের ছয়টি বিষয়",
-    categoriesLead: "মোট ৩০০টি প্রশ্ন, প্রতি বিষয়ে ৫০টি। Data structure ও algorithm অংশের সব উত্তর তৈরি। বাকি বিষয়গুলোতে আপাতত শুধু প্রশ্ন আছে।",
+    categoriesLead: "মোট ৩০০টি প্রশ্ন, প্রতি বিষয়ে ৫০টি। Data structure ও algorithm আর object-oriented programming, এই দুই অংশের সব উত্তর তৈরি। বাকি বিষয়গুলোতে আপাতত শুধু প্রশ্ন আছে।",
   },
   bank: {
     title: "প্রশ্নব্যাংক",
@@ -175,6 +175,15 @@ export const bn: Dictionary = {
     back: "পেছনে",
     empty: "খালি",
     loading: "ডায়াগ্রাম লোড হচ্ছে",
+    lines: "রেখা",
+    relations: {
+      inherits: "inherit করে",
+      implements: "implement করে",
+      association: "চেনে",
+      aggregation: "রাখে, তবে মালিক নয়",
+      composition: "মালিক",
+      depends: "ব্যবহার করে",
+    },
   },
   errors: {
     notFoundTitle: "এই পাতাটি নেই",

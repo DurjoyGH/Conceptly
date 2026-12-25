@@ -26,9 +26,9 @@ describe("bundled repository", () => {
     expect(list[0].answer).toEqual({ kind: "problem", readingMinutes: ANSWERS[0].readingMinutes });
   });
   it("filters by category", async () => {
-    const list = await repository.list({ category: "oop" });
+    const list = await repository.list({ category: "system-design" });
     expect(list).toHaveLength(50);
-    expect(list.every((question) => question.category === "oop" && question.answer === null)).toBe(true);
+    expect(list.every((question) => question.category === "system-design" && question.answer === null)).toBe(true);
   });
   it("never includes the solution with the question", async () => {
     expect((await repository.findBySlug("dsa-01"))?.answer).not.toHaveProperty("solution");
@@ -81,7 +81,7 @@ describe("API routes", () => {
     expect(data.answer.shortAnswer).not.toHaveProperty("en");
   });
   it("says plainly when a question has no answer yet", async () => {
-    const response = await questionRoute(new Request(`${url}/oop-01`), withSlug("oop-01"));
+    const response = await questionRoute(new Request(`${url}/system-design-01`), withSlug("system-design-01"));
     expect(response.status).toBe(200);
     expect((await response.json()).data.answer).toBeNull();
     expect((await solutionRoute(new Request(url), withSlug("oop-01"))).status).toBe(404);

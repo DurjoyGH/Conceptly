@@ -153,6 +153,93 @@ const graphPanel = z
     checkIds(ids, panel.edges.flatMap((edge) => [edge.from, edge.to]), ctx);
   });
 
+export const CLASS_KINDS = ["class", "abstract", "interface", "object"] as const;
+export type ClassKind = (typeof CLASS_KINDS)[number];
+
+/** Relations between classes, drawn with the usual UML lines and arrowheads. */
+export const RELATIONS = ["inherits", "implements", "association", "aggregation", "composition", "depends"] as const;
+export type Relation = (typeof RELATIONS)[number];
+
+const member = z.strictObject({ text: label, mark });
+/** A label between two boxes that stand side by side has room for a multiplicity, such as "0..*". */
+const NARROW_LABEL = 4;
+
+const classesPanel = z
+  .strictObject({
+    kind: z.literal("classes"),
+    label: label.optional(),
+    nodes: z
+      .array(
+        z.strictObject({
+          id: slug,
+          name: label,
+          type: z.enum(CLASS_KINDS).default("class"),
+          fields: z.array(member).max(5).default([]),
+          methods: z.array(member).max(5).default([]),
+          /** Half steps center a parent above two children. */
+          col: z.number().multipleOf(0.5).min(0).max(2),
+          row: z.number().int().min(0).max(3),
+          mark,
+        }),
+      )
+      .min(1)
+      .max(9),
+    /** Read as "from inherits to", "from owns to" and so on. */
+    links: z
+      .array(z.strictObject({ from: slug, to: slug, relation: z.enum(RELATIONS), label: label.optional(), mark }))
+      .default([]),
+  })
+  .superRefine((panel, ctx) => {
+    const byId = new Map(panel.nodes.map((node) => [node.id, node]));
+    checkIds(new Set(byId.keys()), panel.links.flatMap((link) => [link.from, link.to]), ctx);
+    const fail = (message: string) => ctx.addIssue({ code: "custom", message });
+    panel.nodes.forEach((node, index) => {
+      const taken = panel.nodes.slice(0, index).some((other) => other.row === node.row && Math.abs(other.col - node.col) < 1);
+      if (taken) fail(`"${node.id}" overlaps another class`);
+    });
+    for (const link of panel.links) {
+      const [from, to] = [byId.get(link.from), byId.get(link.to)];
+      if (!from || !to) continue;
+      if (from === to) fail(`"${link.from}" links to itself`);
+      const [upper, lower] = from.row <= to.row ? [from, to] : [to, from];
+      const between = (node: typeof from) =>
+        upper.row === lower.row
+          ? node.row === upper.row && node.col > Math.min(from.col, to.col) && node.col < Math.max(from.col, to.col)
+          : node.row > upper.row && node.row < lower.row && Math.abs(node.col - lower.col) < 1;
+      if (panel.nodes.some(between)) fail(`A class stands in the way of ${link.from} -> ${link.to}`);
+      const words = link.label === undefined || typeof link.label === "string" ? [link.label ?? ""] : Object.values(link.label);
+      if (upper.row === lower.row && words.some((word) => word.length > NARROW_LABEL)) {
+        fail(`The label of ${link.from} -> ${link.to} is too long for boxes in one row`);
+      }
+    }
+  });
+
+/** What a name holds: a plain `value`, a reference `to` an object, or `to: null`. */
+const slot = z.strictObject({ name: label, value: label.optional(), to: slug.nullable().optional(), mark });
+
+const objectsPanel = z
+  .strictObject({
+    kind: z.literal("objects"),
+    label: label.optional(),
+    /** Names on the left: variables, parameters, fields of the caller. */
+    variables: z.array(slot).max(6),
+    /** Objects in memory on the right. They keep this order in every frame. */
+    objects: z
+      .array(
+        z.strictObject({ id: slug, type: label, fields: z.array(slot).max(6).default([]), mark, note: label.optional() }),
+      )
+      .max(5),
+  })
+  .superRefine((panel, ctx) => {
+    const slots = [...panel.variables, ...panel.objects.flatMap((object) => object.fields)];
+    checkIds(new Set(panel.objects.map((object) => object.id)), slots.map((entry) => entry.to ?? null), ctx);
+    for (const entry of slots) {
+      if ((entry.value === undefined) === (entry.to === undefined)) {
+        ctx.addIssue({ code: "custom", message: "A name holds either a value or a reference" });
+      }
+    }
+  });
+
 function checkIds(known: Set<string>, used: (string | null)[], ctx: z.RefinementCtx) {
   for (const id of new Set(used)) {
     if (id !== null && !known.has(id)) ctx.addIssue({ code: "custom", message: `Unknown node: ${id}` });
@@ -170,6 +257,8 @@ const panelSchema = z.discriminatedUnion("kind", [
   listPanel,
   treePanel,
   graphPanel,
+  classesPanel,
+  objectsPanel,
 ]);
 
 const frameSchema = z.strictObject({

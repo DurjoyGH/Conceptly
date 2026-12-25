@@ -15,7 +15,7 @@ Open http://localhost:3000. Without a database, the site uses the content files 
 
 ## Content
 
-The bank holds 300 questions, 50 in each of six categories. Their wording comes from `Software_Engineering_Technical_Interview_Preparation.pdf` and is never edited. All 50 questions about data structures and algorithms have full answers in English and Bengali. The other 250 show the question only.
+The bank holds 300 questions, 50 in each of six categories. Their wording comes from `Software_Engineering_Technical_Interview_Preparation.pdf` and is never edited. All 50 questions about data structures and algorithms and all 50 about object-oriented programming have full answers in English and Bengali. The other 200 show the question only.
 
 ## Connect MongoDB
 
@@ -52,6 +52,7 @@ Answers are data. A visual block names a React component and gives it plain valu
 | --- | --- | --- |
 | `trace` | Algorithms step by step: arrays, stacks, queues, maps, lists, trees, grids, intervals | React, SVG, D3 layouts, Motion |
 | `trace` with a `graph` panel | Graph traversal | Cytoscape.js |
+| `trace` with a `classes` or `objects` panel | UML class diagrams, and objects in memory with their references | React, SVG, Motion |
 | `flow` | Processes and system flows | React Flow |
 | `growth-chart` | Big O growth and time budgets | D3 scales |
 | `simulation` | Hand-built interactive components | React |

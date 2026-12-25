@@ -9,10 +9,12 @@ import { StepExplanation } from "../step-explanation";
 import type { VisualProps } from "../types";
 import { useStepper } from "../use-stepper";
 import { ArrayPanel } from "./array-panel";
+import { ClassesPanel } from "./classes-panel";
 import { GridPanel } from "./grid-panel";
 import { IntervalsPanel } from "./intervals-panel";
 import { LinkedListPanel } from "./linked-list-panel";
 import { LegendContext, MARK_BOX } from "./marks";
+import { ObjectsPanel } from "./objects-panel";
 import { MapPanel, QueuePanel, StackPanel, VarsPanel } from "./sequence-panels";
 import { TreePanel } from "./tree-panel";
 import type { Panel, Scenario, Trace } from "./types";
@@ -48,6 +50,10 @@ function PanelView({ panel, peers, t }: { panel: Panel; peers: Panel[]; t: Visua
       return <TreePanel panel={panel} peers={same("tree")} t={t} />;
     case "graph":
       return <GraphPanel panel={panel} peers={same("graph")} t={t} />;
+    case "classes":
+      return <ClassesPanel panel={panel} peers={same("classes")} t={t} />;
+    case "objects":
+      return <ObjectsPanel panel={panel} peers={same("objects")} t={t} />;
   }
 }
 

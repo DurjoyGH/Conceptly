@@ -10,14 +10,17 @@ import { CATEGORIES } from "@/content/categories";
 import { answerSchema, type AnswerInput } from "@/domain/answer";
 import { CATEGORY_SLUGS } from "@/domain/category";
 
-const ANSWER_FOLDER = path.resolve("src/content/answers/dsa");
+const WRITTEN_CATEGORIES = ["dsa", "oop"];
 const CPP_FOLDER = path.resolve("tests/cpp");
-const slugs = readdirSync(ANSWER_FOLDER)
-  .filter((file) => /^\d\d\.ts$/.test(file))
-  .map((file) => `dsa-${file.slice(0, 2)}`);
+const slugs = WRITTEN_CATEGORIES.flatMap((category) =>
+  readdirSync(path.resolve("src/content/answers", category))
+    .filter((file) => /^\d\d\.ts$/.test(file))
+    .map((file) => `${category}-${file.slice(0, 2)}`),
+);
 
 async function loadAnswer(slug: string) {
-  const file = (await import(`../../src/content/answers/dsa/${slug.slice(4)}.ts`)) as { answer: AnswerInput };
+  const [category, number] = slug.split("-");
+  const file = (await import(`../../src/content/answers/${category}/${number}.ts`)) as { answer: AnswerInput };
   return toAnswer(slug, file.answer);
 }
 
@@ -55,12 +58,12 @@ function localizedPairs(value: unknown): { en: string; bn: string }[] {
 const inlineCode = (text: string) => [...new Set(text.match(/`[^`]+`/g))].sort();
 
 describe("written answers", () => {
-  it("are complete for data structures and algorithms, and absent elsewhere", () => {
-    const expected = QUESTIONS.filter((question) => question.category === "dsa").map((question) => question.slug);
+  it("are complete for the first two categories, and absent elsewhere", () => {
+    const expected = QUESTIONS.filter((question) => WRITTEN_CATEGORIES.includes(question.category)).map((question) => question.slug);
     expect(ANSWERS.map((answer) => answer.slug)).toEqual(expected);
   });
 
-  it("treat questions 1 to 35 as timed problems", () => {
+  it("treat only questions 1 to 35 of data structures and algorithms as timed problems", () => {
     expect(ANSWERS.filter((answer) => answer.kind === "problem").map((answer) => answer.slug)).toEqual(
       QUESTIONS.filter((question) => question.category === "dsa" && question.section === "A").map(({ slug }) => slug),
     );
@@ -120,7 +123,7 @@ async function compileAndRun(folder: string, source: string, flags: string[] = [
 }
 
 describe.skipIf(!hasCompiler)("C++ reference solutions", () => {
-  it.concurrent.each(slugs.filter((slug) => Number(slug.slice(4)) <= 35))(
+  it.concurrent.each(slugs.filter((slug) => slug.startsWith("dsa-") && Number(slug.slice(4)) <= 35))(
     "%s prints the documented output and agrees with a brute-force check",
     async (slug) => {
       const { solution } = await loadAnswer(slug);

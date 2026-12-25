@@ -1,6 +1,6 @@
 # Writing an answer
 
-An answer teaches one interview question to a developer with 0 to 4 years of experience, in English and Bengali. It is data, not markup: a TypeScript file that exports an `AnswerInput`. `src/content/answers/dsa/01.ts` is the model to follow.
+An answer teaches one interview question to a developer with 0 to 4 years of experience, in English and Bengali. It is data, not markup: a TypeScript file that exports an `AnswerInput`. `src/content/answers/dsa/01.ts` is the model for a problem. `src/content/answers/oop/06.ts` and `src/content/answers/oop/14.ts` are the models for a concept.
 
 The question itself lives in `src/content/bank/*.json`. It is copied word for word from the source document. Never edit it, and never repeat it in an answer, because the page already shows it above.
 
@@ -25,11 +25,20 @@ A problem (`kind: "problem"`) has these sections, in this order. Ids are fixed, 
 
 It also needs a C++ `solution` that follows the approach just described. The solution is hidden for ten minutes, so do not paste its code into the sections.
 
-A concept (`kind: "concept"`) has no fixed sections. Choose ids and titles that answer the question in the order an interviewer asks it, and answer every part of the question. It has no `solution`. Short C++ snippets may go in `code` blocks.
+A concept (`kind: "concept"`) has no fixed sections. Choose ids and titles that answer the question in the order an interviewer asks it, and answer every part of the question. It has no `solution`, and so no waiting time. See [Concept answers](#concept-answers).
 
 Both kinds need a `shortAnswer` (3 to 6 sentences, what you would say first in the interview), 3 to 5 `takeaways`, and `references`.
 
 Aim for 700 to 1,200 English words. Cut anything that repeats. Leave out blocks that add nothing: not every answer needs an analogy, a table or a note.
+
+## Concept answers
+
+- Answer the question that was asked, in its own scenario. If it names a `BankAccount` or an `OrderManager`, use that class. Do not open with a textbook definition of a term the question does not ask about.
+- Say what experienced engineers would say: when the rule does not apply, what it costs, what they would check first. An answer that only praises a principle is incomplete.
+- Separate the principle from the language. When Java, C#, C++, Python and TypeScript behave differently and it matters, say so and name them.
+- Pick one language for the main example, the one where the point is clearest. Code blocks can use C++, TypeScript, Java, Python and the other names in `CODE_LANGUAGES`. Show code with a purpose, usually 10 to 30 lines, and lines of at most 80 characters.
+- Every example must compile, alone or after the earlier examples of the same language in the answer. `tests/unit/snippets.test.ts` checks this and adds the usual headers and imports, so leave those out. A line that must not compile goes in a comment.
+- Run code whose output you state.
 
 ## Blocks
 
@@ -50,7 +59,11 @@ A visual must explain the mechanism, not decorate the page. The reader should be
 | `graph` | BFS, DFS, dependencies (drawn by Cytoscape) |
 | `grid` | Matrices, DP tables, hash buckets |
 | `intervals` | Meetings and time ranges |
+| `classes` | UML class diagrams: classes, interfaces and how they relate |
+| `objects` | Variables, objects in memory and the references between them |
 
+- `classes(...)` takes the classes once, with their place (`at: [column, row]`, three columns at most, half columns allowed), and links written as `"circle implements shape"`. The relations are `inherits`, `implements`, `association`, `aggregation`, `composition` (from the whole to the part) and `depends`. Put a parent above its children and a user above what it uses, so that lines run between rows. Keep names under about 16 characters, and members short.
+- `objects(...)` takes `variables` and `objects`. A field holds a `value` or a reference `to` an object, never both. Use it for copies, identity, shared state, lifetimes and leaks.
 - Every frame of a scenario has the same panels in the same order. An empty array or stack is allowed.
 - Marks: `active` (this step), `window` (current range), `done` (settled), `muted` (ruled out or passed), `warn` (conflict). The legend must say in words what every used mark means.
 - A phone is 330 pixels wide. Keep arrays and grids to about 10 cells of up to 3 characters, linked lists to 6 nodes, trees to 8 nodes across.
@@ -100,4 +113,4 @@ Inline code must match in both languages: if the English sentence has `` `low` `
 npx vitest run tests/unit/content.test.ts -t dsa-07
 ```
 
-It checks the structure, both languages, and the C++ code. Then register the answer in `src/content/answers/dsa/index.ts` and read it in the browser in both languages, at phone width too.
+It checks the structure, both languages, and the C++ code. For a concept answer, also run `npx vitest run tests/unit/snippets.test.ts -t oop-06`. Java examples are checked when `javac` is on the path, or when `JAVAC` names it. Then register the answer in the `index.ts` of its folder and read it in the browser in both languages, at phone width too.
