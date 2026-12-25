@@ -36,14 +36,14 @@ export function CategoryDeck({ categories, lang, t }: { categories: CategoryOver
             style={{ "--i": index, "--timeline": "--row" } as CSSProperties}
             className="reveal relative w-[min(21rem,84vw)] shrink-0 snap-start not-first:-ms-6"
           >
-            <div className="cut-edge group flex h-full flex-col transition-transform duration-300 ease-calm hover:-translate-y-2 focus-within:-translate-y-2">
+            <div className="group flex h-full flex-col transition-transform duration-300 ease-calm hover:-translate-y-2 focus-within:-translate-y-2">
               <span
                 aria-hidden="true"
-                className={`relative -mb-px w-fit rounded-t-xl px-4 pb-1 pt-2 font-label text-base leading-6 ${tone} ${TAB_POSITION[index % 3]}`}
+                className={`lifted relative -mb-px w-fit [clip-path:inset(-1rem_-1rem_0)] rounded-t-xl px-4 pb-1 pt-2 font-label text-base leading-6 ${tone} ${TAB_POSITION[index % 3]}`}
               >
                 {short[lang]}
               </span>
-              <div className={`flex grow flex-col rounded-2xl p-6 pe-10 ${index % 3 === 0 ? "rounded-ss-none" : ""} ${tone}`}>
+              <div className={`lifted flex grow flex-col rounded-2xl p-6 pe-10 ${index % 3 === 0 ? "rounded-ss-none" : ""} ${tone}`}>
                 <CategoryArt category={category.slug} className="h-40 w-full self-start" />
                 <h3 className="mt-6 text-2xl font-semibold leading-tight lang-bn:leading-snug">
                   <Link

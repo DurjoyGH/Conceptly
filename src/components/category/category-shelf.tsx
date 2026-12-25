@@ -37,7 +37,7 @@ export function CategoryShelf(props: { categories: ShelfCategory[]; lang: Lang; 
   const number = (value: number) => formatNumber(value, lang);
 
   return (
-    <ul aria-label={t.shelf} className="cut-edge flex flex-col gap-1 lg:relative lg:h-[39rem] lg:flex-row lg:gap-1.5">
+    <ul aria-label={t.shelf} className="flex flex-col gap-1 rounded-xl shadow-[0_6px_14px_rgb(0_0_0/0.07)] lg:rounded-lg lg:relative lg:h-[39rem] lg:flex-row lg:gap-1.5">
       {categories.map((category) => {
         const { short, tone } = CATEGORY_LOOK[category.slug];
         const isOpen = category.slug === open;
@@ -46,7 +46,7 @@ export function CategoryShelf(props: { categories: ShelfCategory[]; lang: Lang; 
         return (
           <li
             key={category.slug}
-            className={`[clip-path:inset(0_round_0.75rem)] transition-[flex-grow] duration-500 ease-calm lg:h-full lg:min-w-0 lg:basis-20 lg:[clip-path:inset(0_round_0.5rem)] ${tone} ${isOpen ? "lg:grow" : "lg:grow-0"}`}
+            className={`rounded-xl ring-1 ring-inset ring-ink/10 [clip-path:inset(0_round_0.75rem)] transition-[flex-grow] duration-500 ease-calm lg:h-full lg:min-w-0 lg:basis-20 lg:rounded-lg lg:[clip-path:inset(0_round_0.5rem)] ${tone} ${isOpen ? "lg:grow" : "lg:grow-0"}`}
           >
             <button
               type="button"

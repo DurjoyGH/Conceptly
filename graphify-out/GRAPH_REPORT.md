@@ -1,7 +1,7 @@
-# Graph Report - Conceptly  (2026-12-25)
+# Graph Report - Conceptly  (2026-12-26)
 
 ## Corpus Check
-- 325 files · ~458,012 words
+- 325 files · ~458,037 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 38 file(s) not represented in the graph (top: .out 35, .example 1, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `097f78ad`
+- Built from commit: `3daa3c19`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -826,15 +826,15 @@ Nodes (3): crossChecks(), readFileWithinLimit(), run()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Unit review mode` connect `Unit review mode` to `attack-classes.cjs`, `SKILL.md`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `text()` (e.g. with `answer.ts` and `visual.ts`) actually correct?**
   _`text()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `GIT_ATTR_NOSYSTEM`, `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM` to the rest of the system?**
   _24 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CLAUDE.md — Conceptly` be split into smaller, more focused modules?**
   _Cohesion score 0.05870020964360587 - nodes in this community are weakly interconnected._
-- **Why does `text()` connect `text` to `frame`, `answer.ts`, `23.ts`, `[slug]/page.tsx`, `visual.ts`, `28.ts`, `06.ts`, `34.ts`, `40.ts`, `21.ts`, `26.ts`, `25.ts`, `38.ts`, `43.ts`, `20.ts`, `30.ts`, `22.ts`, `33.ts`, `45.ts`, `32.ts`, `41.ts`, `48.ts`, `record`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `Limits` connect `Unit review mode` to `21.ts`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `frame` be split into smaller, more focused modules?**
   _Cohesion score 0.057297297297297295 - nodes in this community are weakly interconnected._
 
